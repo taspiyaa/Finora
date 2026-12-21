@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#151a35">
+  <meta name="description" content="Finora — advanced student personal finance tracker with analytics, budgets, forecasts and account management.">
+  <title>Finora — Student Finance Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#dashboard" data-page-link="dashboard">
+      <span class="brand-symbol"><i data-lucide="orbit"></i></span>
+      <span class="brand-text">finora<span class="brand-period">.</span><small>STUDENT FINANCE OS</small></span>
+    </a>
+          <button id="sidebarToggle" class="icon-button sidebar-toggle" title="Toggle sidebar">
+        <i data-lucide="panel-left"></i>
+      </button>
+
+
+
+    <div class="workspace-label">WORKSPACE</div>
+
+    <nav class="side-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-page="dashboard"><i data-lucide="layout-dashboard"></i><span>Overview</span></button>
+      <button class="nav-link" data-page="transactions"><i data-lucide="arrow-left-right"></i><span>Transactions</span><b class="nav-count" id="navTransactionCount">0</b></button>
+      <button class="nav-link" data-page="accounts"><i data-lucide="wallet-cards"></i><span>My accounts</span></button>
+      <button class="nav-link" data-page="analytics"><i data-lucide="chart-no-axes-combined"></i><span>Analytics & forecast</span><span class="nav-tag">NEW</span></button>
+
+      <div class="nav-divider"></div>
+      <div class="nav-group-label">MONEY PLANNING</div>
+
+      <button class="nav-link" data-page="budgets"><i data-lucide="chart-pie"></i><span>Smart budgets</span></button>
+      <button class="nav-link" data-page="goals"><i data-lucide="target"></i><span>Savings goals</span></button>
+      <button class="nav-link" data-page="recurring"><i data-lucide="repeat-2"></i><span>Recurring payments</span></button>
+      <button class="nav-link" data-page="subscriptions"><i data-lucide="calendar-clock"></i><span>Subscriptions</span></button>
+      <button class="nav-link" data-page="debts"><i data-lucide="hand-coins"></i><span>Loans & debts</span></button>
+      <button class="nav-link" data-page="calendar"><i data-lucide="calendar-days"></i><span>Financial calendar</span></button>
+
+      <div class="nav-divider"></div>
+      <div class="nav-group-label">INSIGHTS & CONTROL</div>
+
+      <button class="nav-link" data-page="reports"><i data-lucide="file-chart-column-increasing"></i><span>Reports</span></button>
+      <button class="nav-link" data-page="activity"><i data-lucide="history"></i><span>Activity log</span></button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-promo">
+        <div class="promo-orbit">✦</div>
+        <strong>Make money make sense.</strong>
+        <p>One clear view of your student finances.</p>
+        <div class="promo-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <button class="nav-link settings-link" data-page="settings"><i data-lucide="settings-2"></i><span>Settings</span></button>
+
+      <div class="sidebar-profile">
+        <div class="avatar" id="sidebarAvatar">AR</div>
+        <div class="profile-copy">
+          <strong id="sidebarName">Alex Rahman</strong>
+          <span>Student account</span>
+        </div>
+        <button class="icon-button profile-more" title="Profile settings" data-page-link="settings"><i data-lucide="ellipsis"></i></button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb">
+          <span>Workspace</span>
+          <i data-lucide="chevron-right"></i>
+          <strong id="breadcrumbCurrent">Overview</strong>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="topbar-date"><i data-lucide="calendar-days"></i><span id="todayDate">Today</span></div>
+        <button class="icon-button notification-button" id="notificationButton" title="View alerts">
+          <i data-lucide="bell"></i>
+          <span class="notification-dot" id="notificationDot"></span>
+        </button>
+        <div class="top-avatar" id="topAvatar">AR</div>
+      </div>
+    </header>
+
+    <div class="page-wrap">
+
+      <!-- OVERVIEW -->
+      <section class="page-section active" id="page-dashboard">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">YOUR MONEY, IN FOCUS</p>
+            <h1>Welcome back, <span id="welcomeName">Alex</span> <span class="wave">✦</span></h1>
+            <p class="page-subtitle">Your student finances, organised in one place.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="button button-soft" data-page-link="reports"><i data-lucide="download"></i> Reports</button>
+            <button class="button button-primary" id="openAddFromDashboard"><i data-lucide="plus"></i> Add transaction</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card balance-card">
+            <div class="stat-topline">
+              <span class="stat-label">Total net balance</span>
+              <span class="stat-icon"><i data-lucide="wallet"></i></span>
+            </div>
+            <div class="stat-value" id="totalBalance">৳ 0</div>
+            <div class="stat-foot">
+              <span class="trend-pill trend-light"><i data-lucide="shield-check"></i> Across all accounts</span>
+              <span class="stat-note">BDT</span>
+            </div>
+            <div class="balance-sparkline">
+              <svg viewBox="0 0 260 54" preserveAspectRatio="none">
+                <path d="M0 42 C20 38 25 46 44 32 S72 39 91 25 S119 32 139 18 S165 30 184 14 S214 23 231 8 S250 14 260 2"/>
+              </svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-topline">
+              <span class="stat-label">Income this month</span>
+              <span class="stat-icon income-icon"><i data-lucide="arrow-down-left"></i></span>
+            </div>
+            <div class="stat-value" id="monthlyIncome">৳ 0</div>
+            <div class="stat-foot">
+              <span class="trend-pill positive" id="incomeTrend">↑ Money in</span>
+              <span class="stat-note">Current month</span>
+            </div>
+            <div class="mini-progress"><span class="income-progress" id="incomeProgress"></span></div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-topline">
+              <span class="stat-label">Expenses this month</span>
+              <span class="stat-icon expense-icon"><i data-lucide="arrow-up-right"></i></span>
+            </div>
+            <div class="stat-value" id="monthlyExpenses">৳ 0</div>
+            <div class="stat-foot">
+              <span class="trend-pill negative" id="expenseTrend">↓ Money out</span>
+              <span class="stat-note">Current month</span>
+            </div>
+            <div class="mini-progress"><span class="expense-progress" id="expenseProgress"></span></div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-topline">
+              <span class="stat-label">Savings rate</span>
+              <span class="stat-icon savings-icon"><i data-lucide="trending-up"></i></span>
+            </div>
+            <div class="stat-value" id="savingsRate">0%</div>
+            <div class="stat-foot">
+              <span class="trend-pill positive">Income minus expenses</span>
+              <span class="stat-note">This month</span>
+            </div>
+            <div class="mini-progress"><span class="savings-progress" id="savingsProgress"></span></div>
+          </article>
+        </div>
+
+        <div class="dashboard-main-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">CASH FLOW</span>
+                <h2>Income vs. expenses</h2>
+                <p>See how your money moves over time.</p>
+              </div>
+              <select class="select-compact" id="cashflowRange">
+                <option value="6">Last 6 months</option>
+                <option value="3">Last 3 months</option>
+                <option value="12">Last 12 months</option>
+              </select>
+            </div>
+            <div class="chart-key">
+              <span><i class="key-dot violet"></i> Income</span>
+              <span><i class="key-dot coral"></i> Expenses</span>
+              <strong id="netCashflow">Net ৳ 0</strong>
+            </div>
+            <div class="chart-holder chart-tall"><canvas id="cashflowChart"></canvas></div>
+          </article>
+
+          <article class="panel spending-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">SPENDING MIX</span>
+                <h2>Where it goes</h2>
+                <p>Current month by category.</p>
+              </div>
+              <button class="icon-button subtle-icon" data-page-link="analytics"><i data-lucide="arrow-up-right"></i></button>
+            </div>
+            <div class="donut-wrap">
+              <canvas id="categoryChart"></canvas>
+              <div class="donut-center">
+                <strong id="donutTotal">৳ 0</strong>
+                <span>Total spent</span>
+              </div>
+            </div>
+            <div class="category-legend" id="categoryLegend"></div>
+          </article>
+        </div>
+
+        <div class="dashboard-lower-grid">
+          <article class="panel accounts-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">YOUR MONEY POOLS</span>
+                <h2>Accounts</h2>
+                <p>Balances across your wallets and banks.</p>
+              </div>
+              <button class="text-link" data-page-link="accounts">Manage <i data-lucide="arrow-up-right"></i></button>
+            </div>
+            <div id="dashboardAccounts" class="account-mini-grid"></div>
+          </article>
+
+          <article class="panel budget-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">SPENDING LIMITS</span>
+                <h2>Budget pulse</h2>
+                <p>Keep your month on track.</p>
+              </div>
+              <button class="text-link" data-page-link="budgets">All budgets <i data-lucide="arrow-up-right"></i></button>
+            </div>
+            <div id="dashboardBudgets"></div>
+          </article>
+        </div>
+
+        <div class="dashboard-lower-grid second-lower">
+          <article class="panel recent-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">LATEST ACTIVITY</span>
+                <h2>Recent transactions</h2>
+                <p>Your latest money movements.</p>
+              </div>
+              <button class="text-link" data-page-link="transactions">View all <i data-lucide="arrow-up-right"></i></button>
+            </div>
+            <div id="recentTransactions"></div>
+          </article>
+
+          <article class="panel insight-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">FINORA INTELLIGENCE</span>
+                <h2>Smart insights</h2>
+                <p>Signals based on your records.</p>
+              </div>
+              <span class="insight-spark">✦</span>
+            </div>
+            <div id="dashboardInsights"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TRANSACTIONS -->
+      <section class="page-section" id="page-transactions">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">EVERY TAKA HAS A STORY</p>
+            <h1>Transactions</h1>
+            <p class="page-subtitle">Record, search and review your financial activity.</p>
+          </div>
+          <button class="button button-primary" id="openAddFromTransactions"><i data-lucide="plus"></i> Add transaction</button>
+        </div>
+
+        <div class="stats-strip" id="transactionSummary"></div>
+
+        <article class="panel table-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>All transactions</h2>
+              <p id="transactionCount">Your complete financial history.</p>
+          
+
+          <div class="filter-row">
+            <label class="search-box">
+              <i data-lucide="search"></i>
+              <input id="transactionSearch" type="search" placeholder="Search title, merchant, note...">
+            </label>
+            <select class="filter-select" id="transactionTypeFilter">
+              <option value="all">All types</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+              <option value="transfer">Transfer</option>
+            </select>
+            <select class="filter-select" id="transactionCategoryFilter">
+              <option value="all">All categories</option>
+            </select>
+            <select class="filter-select" id="transactionAccountFilter">
+              <option value="all">All accounts</option>
+            </select>
+            <input class="filter-date" id="transactionFromDate" type="date" aria-label="From date">
+            <input class="filter-date" id="transactionToDate" type="date" aria-label="To date">
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>TRANSACTION</th>
+                  <th>TYPE / CATEGORY</th>
+                  <th>ACCOUNT</th>
+                  <th>DATE</th>
+                  <th>STATUS</th>
+                  <th class="align-right">AMOUNT</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="transactionTable"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state hidden" id="transactionEmpty">
+            <i data-lucide="receipt"></i>
+            <strong>No matching transactions</strong>
+            <span>Try changing your filters or add a new record.</span>
+          </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 10px; padding: 16px 0 18px; border-top: 1px solid var(--line); margin-top: 12px;">
+            <button class="button button-soft" id="exportTransactions">
+              <i data-lucide="download"></i> Export CSV
+            </button>
+            <button id="deleteAllTransactions" class="button button-danger-outline" style="margin-top: 0;">
+              <i data-lucide="trash-2"></i> Delete all
+            </button>
+          </div>
+
+        </article>
+      </section>
+
+      <!-- ACCOUNTS -->
+      <section class="page-section" id="page-accounts">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">ONE VIEW, ALL YOUR MONEY</p>
+            <h1>My accounts</h1>
+            <p class="page-subtitle">Manage cash, bank accounts and mobile financial services.</p>
+          </div>
+          <button class="button button-primary" id="addAccountButton"><i data-lucide="plus"></i> Add account</button>
+        </div>
+
+        <div class="account-total-banner">
+          <div>
+            <span class="panel-kicker">TOTAL AVAILABLE BALANCE</span>
+            <h2 id="accountTotalBalance">৳ 0</h2>
+            <p>Calculated from opening balances and posted transactions.</p>
+          </div>
+          <div class="account-banner-art"><span></span><span></span><span></span></div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <h2>Your wallets & accounts</h2>
+            <p>Account balances update when you add income, expenses or transfers.</p>
+          </div>
+        </div>
+        <div class="account-grid" id="accountGrid"></div>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section class="page-section" id="page-analytics">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">UNDERSTAND THE PATTERNS</p>
+            <h1>Analytics & forecast</h1>
+            <p class="page-subtitle">Turn your financial history into useful signals and estimates.</p>
+          </div>
+          <span class="live-chip"><i></i> Based on your records</span>
+        </div>
+
+        <div class="analytics-kpis" id="analyticsKpis"></div>
+
+        <div class="analytics-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">MONTHLY TREND</span>
+                <h2>Income and spending trend</h2>
+                <p>Six-month comparison.</p>
+              </div>
+            </div>
+            <div class="chart-holder chart-medium"><canvas id="monthlyTrendChart"></canvas></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">CATEGORY RANKING</span>
+                <h2>Top spending categories</h2>
+                <p>Where most of your expenses go.</p>
+              </div>
+            </div>
+            <div class="chart-holder chart-medium"><canvas id="topCategoriesChart"></canvas></div>
+          </article>
+        </div>
+
+        <div class="forecast-panel panel">
+          <div class="panel-heading">
+            <div>
+              <span class="panel-kicker">CASH FLOW FORECAST</span>
+              <h2>Where could your balance go?</h2>
+              <p>Estimates combine current balance, recurring items and average daily spending.</p>
+            </div>
+            <div class="forecast-tabs" id="forecastTabs">
+              <button class="active" data-horizon="7">7 days</button>
+              <button data-horizon="30">30 days</button>
+              <button data-horizon="90">90 days</button>
+            </div>
+          </div>
+          <div class="forecast-result-grid" id="forecastResults"></div>
+          <p class="disclaimer"><i data-lucide="info"></i> Forecasts are illustrative estimates, not guaranteed outcomes. Actual spending and income may differ.</p>
+        </div>
+
+        <div class="analytics-bottom">
+          <article class="panel health-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">FINANCIAL WELLNESS</span>
+                <h2>Financial health score</h2>
+                <p>A transparent educational indicator, not a credit score.</p>
+              </div>
+            </div>
+            <div class="health-score-layout">
+              <div class="score-ring" id="healthRing">
+                <div><strong id="healthScore">0</strong><span>/ 100</span></div>
+              </div>
+              <div class="health-components" id="healthComponents"></div>
+            </div>
+          </article>
+
+          <article class="panel simulator-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">WHAT-IF PLANNER</span>
+                <h2>Try a savings scenario</h2>
+                <p>Explore a possible outcome without changing your records.</p>
+              </div>
+            </div>
+            <label class="field-label">Weekly savings amount<input id="scenarioWeekly" type="number" min="0" value="500"></label>
+            <label class="field-label">Time period
+              <select id="scenarioWeeks">
+                <option value="4">1 month (4 weeks)</option>
+                <option value="12" selected>3 months (12 weeks)</option>
+                <option value="26">6 months (26 weeks)</option>
+                <option value="52">1 year (52 weeks)</option>
+              </select>
+            </label>
+            <div class="scenario-output">
+              <span>Potential savings</span>
+              <strong id="scenarioOutput">৳ 6,000</strong>
+              <small id="scenarioCaption">If you save consistently every week.</small>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel unusual-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="panel-kicker">SPENDING WATCH</span>
+              <h2>Unusual transactions</h2>
+              <p>Transactions materially above their category's typical amount.</p>
+            </div>
+          </div>
+          <div id="unusualTransactions"></div>
+        </article>
+      </section>
+
+      <!-- BUDGETS -->
+      <section class="page-section" id="page-budgets">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">PLAN BEFORE YOU SPEND</p>
+            <h1>Smart budgets</h1>
+            <p class="page-subtitle">Compare your planned limits with actual spending.</p>
+          </div>
+          <button class="button button-primary" id="addBudgetButton"><i data-lucide="plus"></i> Create budget</button>
+        </div>
+        <div class="stats-strip" id="budgetSummary"></div>
+        <div class="section-heading">
+          <div>
+            <h2>Category budgets</h2>
+            <p>Budget usage is calculated from posted expenses this month.</p>
+          </div>
+        </div>
+        <div class="budget-grid" id="budgetGrid"></div>
+      </section>
+
+      <!-- GOALS -->
+      <section class="page-section" id="page-goals">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">SAVE FOR WHAT MATTERS</p>
+            <h1>Savings goals</h1>
+            <p class="page-subtitle">Make progress towards your next milestone.</p>
+          </div>
+          <button class="button button-primary" id="addGoalButton"><i data-lucide="plus"></i> New goal</button>
+        </div>
+
+        <div class="goal-hero">
+          <div>
+            <span class="panel-kicker">YOUR SAVINGS JOURNEY</span>
+            <h2>Small deposits. <em>Big possibilities.</em></h2>
+            <p>Track your targets, deadlines and contributions in one place.</p>
+            <div class="goal-hero-metrics">
+              <div><strong id="goalTotalSaved">৳ 0</strong><span>Total saved</span></div>
+              <div><strong id="goalTotalTarget">৳ 0</strong><span>Combined target</span></div>
+              <div><strong id="goalOverallProgress">0%</strong><span>Overall progress</span></div>
+            </div>
+          </div>
+          <div class="goal-hero-art">
+            <div class="goal-orbit orbit-a"></div>
+            <div class="goal-orbit orbit-b"></div>
+            <div class="goal-coin">৳</div>
+            <span class="goal-star star-one">✦</span>
+            <span class="goal-star star-two">✧</span>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><h2>Your goals</h2><p>Make a contribution or update a goal at any time.</p></div>
+        </div>
+        <div class="goal-grid" id="goalGrid"></div>
+      </section>
+
+      <!-- RECURRING -->
+      <section class="page-section" id="page-recurring">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">AUTOMATE YOUR ROUTINE</p>
+            <h1>Recurring payments</h1>
+            <p class="page-subtitle">Plan predictable income and expenses such as tuition, rent and allowances.</p>
+          </div>
+          <button class="button button-primary" id="addRecurringButton"><i data-lucide="plus"></i> Add schedule</button>
+        </div>
+
+        <div class="stats-strip" id="recurringSummary"></div>
+
+        <div class="panel table-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Scheduled transactions</h2>
+              <p>Schedules are not posted automatically. Review and generate due entries when ready.</p>
+            </div>
+            <button class="button button-soft" id="processRecurringButton"><i data-lucide="calendar-check"></i> Generate due entries</button>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>DESCRIPTION</th><th>TYPE</th><th>FREQUENCY</th><th>ACCOUNT</th><th>NEXT DUE</th><th>AMOUNT</th><th>STATUS</th><th></th>
+                </tr>
+              </thead>
+              <tbody id="recurringTable"></tbody>
+            </table>
+          </div>
+          <div class="empty-state hidden" id="recurringEmpty">No recurring schedules yet.</div>
+        </div>
+      </section>
+
+      <!-- SUBSCRIPTIONS -->
+      <section class="page-section" id="page-subscriptions">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">KNOW WHAT RENEWS</p>
+            <h1>Subscriptions</h1>
+            <p class="page-subtitle">Keep track of streaming, software, mobile and learning subscriptions.</p>
+          </div>
+          <button class="button button-primary" id="addSubscriptionButton"><i data-lucide="plus"></i> Add subscription</button>
+        </div>
+        <div class="stats-strip" id="subscriptionSummary"></div>
+        <div class="subscription-grid" id="subscriptionGrid"></div>
+      </section>
+
+      <!-- DEBTS -->
+      <section class="page-section" id="page-debts">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">BORROWED OR LENT</p>
+            <h1>Loans & debts</h1>
+            <p class="page-subtitle">Track repayments and outstanding balances clearly.</p>
+          </div>
+          <button class="button button-primary" id="addLoanButton"><i data-lucide="plus"></i> Add record</button>
+        </div>
+        <div class="stats-strip" id="debtSummary"></div>
+        <div class="debt-grid" id="debtGrid"></div>
+      </section>
+
+      <!-- CALENDAR -->
+      <section class="page-section" id="page-calendar">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">STAY A STEP AHEAD</p>
+            <h1>Financial calendar</h1>
+            <p class="page-subtitle">A timeline of upcoming renewals, repayments and scheduled payments.</p>
+          </div>
+          <span class="live-chip"><i></i> Upcoming commitments</span>
+        </div>
+
+        <div class="calendar-layout">
+          <article class="panel calendar-month-panel">
+            <div class="calendar-month-head">
+              <button class="icon-button" id="calendarPrev"><i data-lucide="chevron-left"></i></button>
+              <h2 id="calendarMonthTitle">Month Year</h2>
+              <button class="icon-button" id="calendarNext"><i data-lucide="chevron-right"></i></button>
+            </div>
+            <div class="calendar-weekdays">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div class="calendar-days" id="calendarDays"></div>
+            <div class="calendar-legend">
+              <span><i class="legend-dot dot-purple"></i>Recurring</span>
+              <span><i class="legend-dot dot-coral"></i>Subscription</span>
+              <span><i class="legend-dot dot-teal"></i>Loan repayment</span>
+            </div>
+          </article>
+
+          <article class="panel calendar-agenda">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">YOUR AGENDA</span>
+                <h2 id="agendaTitle">Upcoming commitments</h2>
+                <p>Next 30 days.</p>
+              </div>
+            </div>
+            <div id="calendarAgenda"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="page-section" id="page-reports">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">YOUR FINANCIAL SNAPSHOT</p>
+            <h1>Reports</h1>
+            <p class="page-subtitle">Export your records or prepare a printable financial summary.</p>
+          </div>
+          <button class="button button-primary" id="printReportButton"><i data-lucide="printer"></i> Print report</button>
+        </div>
+
+        <div class="report-controls panel">
+          <div>
+            <label class="field-label">Report period
+              <select id="reportPeriod">
+                <option value="month">Current month</option>
+                <option value="lastMonth">Previous month</option>
+                <option value="year">Current year</option>
+                <option value="all">All time</option>
+              </select>
+            </label>
+          </div>
+          <div>
+            <label class="field-label">Report type
+              <select id="reportType">
+                <option value="summary">Financial summary</option>
+                <option value="transactions">Transaction details</option>
+                <option value="categories">Category breakdown</option>
+                <option value="accounts">Account balances</option>
+              </select>
+            </label>
+          </div>
+          <button class="button button-primary" id="generateReportButton"><i data-lucide="file-check"></i> Generate report</button>
+          <button class="button button-soft" id="downloadReportButton"><i data-lucide="download"></i> Download CSV</button>
+        </div>
+
+        <div id="reportOutput" class="report-output"></div>
+      </section>
+
+      <!-- ACTIVITY -->
+      <section class="page-section" id="page-activity">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">ACCOUNTABILITY BY DESIGN</p>
+            <h1>Activity log</h1>
+            <p class="page-subtitle">Review important actions performed in this browser demo.</p>
+          </div>
+          <button class="button button-soft" id="clearActivityButton"><i data-lucide="trash-2"></i> Clear log</button>
+        </div>
+
+        <article class="panel activity-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Recent activity</h2>
+              <p>Changes to transactions, budgets, goals and account settings.</p>
+            </div>
+            <span class="activity-count" id="activityCount">0 events</span>
+          </div>
+          <div id="activityList"></div>
+        </article>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page-section" id="page-settings">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">PERSONALISE YOUR SPACE</p>
+            <h1>Settings</h1>
+            <p class="page-subtitle">Manage your profile, currency and demo data.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <article class="panel settings-card">
+            <div class="settings-icon violet-bg"><i data-lucide="user-round"></i></div>
+            <h2>Profile preferences</h2>
+            <p>Update the name shown across your Finora workspace.</p>
+            <label class="field-label">Full name<input id="profileName" type="text" maxlength="60"></label>
+            <label class="field-label">Preferred currency
+              <select id="currencySelect">
+                <option value="৳">Bangladeshi Taka (৳)</option>
+                <option value="$">US Dollar ($)</option>
+                <option value="€">Euro (€)</option>
+              </select>
+            </label>
+            <button class="button button-primary" id="saveSettingsButton">Save preferences</button>
+          </article>
+
+          <article class="panel settings-card">
+            <div class="settings-icon teal-bg"><i data-lucide="database"></i></div>
+            <h2>Data & privacy</h2>
+            <p>This prototype stores demo information in your browser's localStorage. It is not yet connected to a server or MySQL.</p>
+            <div class="privacy-row">
+              <i data-lucide="shield-check"></i>
+              <span><strong>Local demo storage</strong><small>Data remains in this browser on this device.</small></span>
+              <b class="status-pill status-demo">DEMO</b>
+            </div>
+            <button class="button button-danger-outline" id="resetDemoButton"><i data-lucide="rotate-ccw"></i> Reset all demo data</button>
+          </article>
+        </div>
+
+        <article class="panel stack-note">
+          <div class="settings-icon amber-bg"><i data-lucide="layers-3"></i></div>
+          <div>
+            <h2>Project architecture</h2>
+            <p>Frontend: HTML, CSS and JavaScript · Charts: Chart.js · Proposed backend: PHP or Flask · Database: MySQL 8.0+. Authentication, server-side validation, access control and persistent multi-user data must be implemented in the backend before production use.</p>
+          </div>
+        </article>
+      </section>
+
+    </div>
+
+    <footer class="app-footer">
+      <span>© 2026 Finora Student Finance OS</span>
+      <span>Designed for smarter student money management <b>✦</b></span>
+      <span class="footer-status"><i></i> Frontend demo</span>
+    </footer>
+  </main>
+</div>
+
+<!-- TRANSACTION MODAL -->
+<div class="modal-backdrop" id="transactionModal">
+  <div class="modal modal-wide">
+    <div class="modal-head">
+      <div><span class="panel-kicker">RECORD A MONEY MOVEMENT</span><h2>Add transaction</h2></div>
+      <button class="icon-button close-modal" data-close="transactionModal"><i data-lucide="x"></i></button>
+    </div>
+
+    <form id="transactionForm">
+      <div class="type-segment" id="transactionTypeSegment">
+        <button type="button" class="active" data-type="expense">Expense</button>
+        <button type="button" data-type="income">Income</button>
+        <button type="button" data-type="transfer">Transfer</button>
+      </div>
+
+      <input type="hidden" id="transactionType" value="expense">
+
+      <div class="form-grid">
+        <label class="field-label span-2">Description<input id="transactionTitle" required maxlength="90" placeholder="e.g. Lunch at campus"></label>
+        <label class="field-label">Amount (BDT)<input id="transactionAmount" type="number" min="0.01" step="0.01" required placeholder="500"></label>
+        <label class="field-label" id="transactionCategoryWrap">Category<select id="transactionCategory" required></select></label>
+        <label class="field-label">Account<select id="transactionAccount" required></select></label>
+        <label class="field-label hidden" id="transferToWrap">Transfer to<select id="transferToAccount"></select></label>
+        <label class="field-label">Date<input id="transactionDate" type="date" required></label>
+        <label class="field-label">Status
+          <select id="transactionStatus">
+            <option value="posted">Posted</option>
+            <option value="pending">Pending</option>
+          </select>
+        </label>
+        <label class="field-label">Merchant / payee<input id="transactionMerchant" maxlength="80" placeholder="Optional"></label>
+        <label class="field-label">Tags<input id="transactionTags" maxlength="80" placeholder="e.g. campus, essential"></label>
+        <label class="field-label span-2">Note<textarea id="transactionNote" rows="2" maxlength="240" placeholder="Add context for this transaction..."></textarea></label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="button button-soft close-modal" data-close="transactionModal">Cancel</button>
+        <button class="button button-primary" type="submit"><i data-lucide="save"></i> Save transaction</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ACCOUNT MODAL -->
+<div class="modal-backdrop" id="accountModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div><span class="panel-kicker">ADD A MONEY POOL</span><h2>Create account</h2></div>
+      <button class="icon-button close-modal" data-close="accountModal"><i data-lucide="x"></i></button>
+    </div>
+
+    <form id="accountForm">
+      <label class="field-label">Account name<input id="accountName" required maxlength="50" placeholder="e.g. Campus cash"></label>
+      <label class="field-label">Account type
+        <select id="accountType">
+          <option value="cash">Cash</option>
+          <option value="bank">Bank account</option>
+          <option value="mobile">Mobile wallet</option>
+          <option value="savings">Savings account</option>
+        </select>
+      </label>
+      <label class="field-label">Opening balance (BDT)<input id="accountOpening" type="number" min="0" step="0.01" value="0" required></label>
+      <label class="field-label">Account note<input id="accountNote" maxlength="60" placeholder="Optional bank or wallet detail"></label>
+      <div class="modal-actions">
+        <button type="button" class="button button-soft close-modal" data-close="accountModal">Cancel</button>
+        <button class="button button-primary">Create account</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- BUDGET MODAL -->
+<div class="modal-backdrop" id="budgetModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div><span class="panel-kicker">SET A SPENDING LIMIT</span><h2>Create budget</h2></div>
+      <button class="icon-button close-modal" data-close="budgetModal"><i data-lucide="x"></i></button>
+    </div>
+
+    <form id="budgetForm">
+      <label class="field-label">Category<select id="budgetCategory" required></select></label>
+      <label class="field-label">Monthly limit (BDT)<input id="budgetLimit" type="number" min="1" required placeholder="3000"></label>
+      <label class="field-label">Period<select id="budgetPeriod"><option value="monthly">Monthly</option></select></label>
+      <div class="modal-actions">
+        <button type="button" class="button button-soft close-modal" data-close="budgetModal">Cancel</button>
+        <button class="button button-primary">Save budget</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- GOAL MODAL -->
+<div class="modal-backdrop" id="goalModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div><span class="panel-kicker">DEFINE YOUR NEXT MILESTONE</span><h2>Create savings goal</h2></div>
+      <button class="icon-button close-modal" data-close="goalModal"><i data-lucide="x"></i></button>
+    </div>
+
+    <form id="goalForm">
+      <label class="field-label">Goal name<input id="goalName" required maxlength="60" placeholder="e.g. New laptop"></label>
+      <label class="field-label">Target amount (BDT)<input id="goalTarget" type="number" min="1" required></label>
+      <label class="field-label">Already saved (BDT)<input id="goalSaved" type="number" min="0" value="0" required></label>
+      <label class="field-label">Target date<input id="goalDate" type="date"></label>
+      <label class="field-label">Goal type
+        <select id="goalType">
+          <option value="personal">Personal</option>
+          <option value="education">Education</option>
+          <option value="emergency">Emergency fund</option>
+          <option value="travel">Travel</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="button button-soft close-modal" data-close="goalModal">Cancel</button>
+        <button class="button button-primary">Create goal</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- RECURRING MODAL -->
+<div class="modal-backdrop" id="recurringModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div><span class="panel-kicker">PLAN A REPEAT ENTRY</span><h2>Recurring schedule</h2></div>
+      <button class="icon-button close-modal" data-close="recurringModal"><i data-lucide="x"></i></button>
+    </div>
+
+    <form id="recurringForm">
+      <label class="field-label">Description<input id="recurringTitle" required maxlength="80" placeholder="Monthly allowance"></label>
+      <div class="form-grid">
+        <label class="field-label">Type
+          <select id="recurringType">
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </label>
+        <label class="field-label">Amount (BDT)<input id="recurringAmount" type="number" min="0.01" step="0.01" required></label>
+        <label class="field-label">Category<select id="recurringCategory"></select></label>
+        <label class="field-label">Account<select id="recurringAccount"></select></label>
+        <label class="field-label">Frequency
+          <select id="recurringFrequency">
+            <option value="weekly">Weekly</option>
+            <option value="monthly" selected>Monthly</option>
+            <option value="quarterly">Quarterly</option>
+          </select>
+        </label>
+        <label class="field-label">Next due date<input id="recurringNextDate" type="date" required></label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="button button-soft close-modal" data-close="recurringModal">Cancel</button>
+        <button class="button button-primary">Save schedule</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- SUBSCRIPTION MODAL -->
+<div class="modal-backdrop" id="subscriptionModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div><span class="panel-kicker">TRACK A RENEWAL</span><h2>Add subscription</h2></div>
+      <button class="icon-button close-modal" data-close="subscriptionModal"><i data-lucide="x"></i></button>
+    </div>
+
+    <form id="subscriptionForm">
+      <label class="field-label">Provider / service<input id="subscriptionName" required maxlength="60" placeholder="e.g. Spotify Student"></label>
+      <div class="form-grid">
+        <label class="field-label">Amount (BDT)<input id="subscriptionAmount" type="number" min="0.01" step="0.01" required></label>
+        <label class="field-label">Billing cycle
+          <select id="subscriptionCycle">
+            <option value="monthly">Monthly</option>
+            <option value="yearly">Yearly</option>
+            <option value="weekly">Weekly</option>
+          </select>
+        </label>
+        <label class="field-label">Next renewal<input id="subscriptionDate" type="date" required></label>
+        <label class="field-label">Paid from<select id="subscriptionAccount"></select></label>
+        <label class="field-label">Status
+          <select id="subscriptionStatus">
+            <option value="active">Active</option>
+            <option value="paused">Paused</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="button button-soft close-modal" data-close="subscriptionModal">Cancel</button>
+        <button class="button button-primary">Save subscription</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- LOAN MODAL -->
+<div class="modal-backdrop" id="loanModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div><span class="panel-kicker">RECORD A LOAN OR DEBT</span><h2>Add loan record</h2></div>
+      <button class="icon-button close-modal" data-close="loanModal"><i data-lucide="x"></i></button>
+    </div>
+
+    <form id="loanForm">
+      <label class="field-label">Person / institution<input id="loanParty" required maxlength="60" placeholder="e.g. Friend or student loan"></label>
+      <div class="form-grid">
+        <label class="field-label">Direction
+          <select id="loanDirection">
+            <option value="borrowed">I borrowed</option>
+            <option value="lent">I lent</option>
+          </select>
+        </label>
+        <label class="field-label">Principal (BDT)<input id="loanPrincipal" type="number" min="1" required></label>
+        <label class="field-label">Due date<input id="loanDueDate" type="date"></label>
+        <label class="field-label">Already repaid (BDT)<input id="loanPaid" type="number" min="0" value="0" required></label>
+      </div>
+      <label class="field-label">Note<input id="loanNote" maxlength="100" placeholder="Optional detail"></label>
+      <div class="modal-actions">
+        <button type="button" class="button button-soft close-modal" data-close="loanModal">Cancel</button>
+        <button class="button button-primary">Save loan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
