@@ -14,6 +14,117 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
 <body>
+  <!-- =========================================================
+     PROFESSIONAL LANDING / HOME PAGE
+========================================================= -->
+<div id="landingPage" class="landing-page">
+  <header class="landing-nav">
+    <div class="landing-container landing-nav-inner">
+      <div class="landing-brand">
+        <span class="brand-symbol"><i data-lucide="wallet"></i></span>
+        <span>finora<span class="brand-period">.</span></span>
+      </div>
+      <nav class="landing-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#highlights">Highlights</a>
+      </nav>
+            <div style="display:flex; align-items:center; gap:10px;">
+        <button class="button button-soft open-auth-btn" data-auth-mode="login">Log In</button>
+        <button class="button button-primary open-auth-btn" data-auth-mode="signup">
+          Sign Up <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+
+  <section id="features" class="landing-section">
+    <div class="landing-container">
+      <div class="landing-section-head">
+        <span class="eyebrow">CORE CAPABILITIES</span>
+        <h2>Everything you need to stay financially organized</h2>
+        <p>Designed to replace messy spreadsheets with an intuitive, fast, and clean workspace.</p>
+      </div>
+
+      <div class="landing-feature-grid">
+        <div class="landing-feature-card">
+          <div class="feature-icon"><i data-lucide="arrow-left-right"></i></div>
+          <h3>Smart Transaction Ledger</h3>
+          <p>Log income, expenses, and transfers in seconds with instant search, category filters, and CSV export.</p>
+        </div>
+        <div class="landing-feature-card">
+          <div class="feature-icon"><i data-lucide="pie-chart"></i></div>
+          <h3>Interactive Analytics</h3>
+          <p>Understand where your money goes with cashflow charts, category breakdowns, and health scoring.</p>
+        </div>
+        <div class="landing-feature-card">
+          <div class="feature-icon"><i data-lucide="shield-check"></i></div>
+          <h3>Budget Guardrails</h3>
+          <p>Set monthly spending limits per category and get automatic alerts before you overspend.</p>
+        </div>
+        <div class="landing-feature-card">
+          <div class="feature-icon"><i data-lucide="target"></i></div>
+          <h3>Savings & Goal Tracker</h3>
+          <p>Save step-by-step for laptops, emergency funds, or semester fees with visual progress bars.</p>
+        </div>
+        <div class="landing-feature-card">
+          <div class="feature-icon"><i data-lucide="calendar-clock"></i></div>
+          <h3>Recurring & Subscriptions</h3>
+          <p>Never miss a rent payment, tuition deadline, or monthly subscription renewal date.</p>
+        </div>
+        <div class="landing-feature-card">
+          <div class="feature-icon"><i data-lucide="lock"></i></div>
+          <h3>Local-First Data Storage</h3>
+          <p>Your financial records stay securely stored in your own browser with instant backup and restore.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="landing-section landing-section-alt">
+    <div class="landing-container">
+      <div class="landing-section-head">
+        <span class="eyebrow">WORKFLOW</span>
+        <h2>Start managing your finances in 3 simple steps</h2>
+      </div>
+      <div class="landing-steps-grid">
+        <div class="landing-step">
+          <span class="step-num">01</span>
+          <h3>Set Up Your Wallets</h3>
+          <p>Add your campus cash, bank account, or mobile wallets like bKash to see your total balance.</p>
+        </div>
+        <div class="landing-step">
+          <span class="step-num">02</span>
+          <h3>Record Daily Activity</h3>
+          <p>Log daily meals, transport, tuition, or part-time income with one click from the dashboard.</p>
+        </div>
+        <div class="landing-step">
+          <span class="step-num">03</span>
+          <h3>Track & Optimize</h3>
+          <p>Review monthly reports, monitor budget alerts, and reach your savings milestones faster.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="highlights" class="landing-cta-banner">
+    <div class="landing-container landing-cta-inner">
+      <div>
+        <h2>Ready to take control of your student budget?</h2>
+        <p>Open the interactive workspace now—no sign-up or external server required.</p>
+      </div>
+      <button class="button button-primary button-lg open-auth-btn">
+        Enter Workspace <i data-lucide="arrow-right"></i>
+      </button>
+    </div>
+  </section>
+
+
+</div>
+
+
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="#dashboard" data-page-link="dashboard">
@@ -709,6 +820,35 @@
         </div>
 
         <div class="settings-grid">
+        
+<!-- কার্ড ২: কাস্টম থিম কালার ও ব্যাকগ্রাউন্ড ইমেজ -->
+<div class="panel settings-card">
+  <div class="settings-icon amber-bg"><i data-lucide="palette"></i></div>
+  <h2>Theme Color &amp; Wallpaper</h2>
+  <p>Customize the primary accent color or upload your own background image.</p>
+  
+  <div class="form-grid">
+    <label class="field-label">
+      Primary Accent Color
+      <input type="color" id="themePrimaryColor" value="#f97316" style="height:42px; padding:3px; cursor:pointer;">
+    </label>
+    <label class="field-label">
+      Sidebar &amp; Dark Theme Color
+      <input type="color" id="themeDarkColor" value="#09090b" style="height:42px; padding:3px; cursor:pointer;">
+    </label>
+  </div>
+
+  <label class="field-label">
+    Custom Background Image (Optional)
+    <input type="file" id="themeBgImageInput" accept="image/*">
+  </label>
+
+  <div style="display:flex; gap:10px; margin-top:12px;">
+    <button type="button" class="button button-primary" id="applyThemeBtn">Apply Theme</button>
+    <button type="button" class="button button-soft" id="resetThemeBtn">Reset Default</button>
+  </div>
+</div>
+
           <article class="panel settings-card">
             <div class="settings-icon violet-bg"><i data-lucide="user-round"></i></div>
             <h2>Profile preferences</h2>
@@ -724,37 +864,162 @@
             <button class="button button-primary" id="saveSettingsButton">Save preferences</button>
           </article>
 
-          <article class="panel settings-card">
-            <div class="settings-icon teal-bg"><i data-lucide="database"></i></div>
-            <h2>Data & privacy</h2>
-            <p>This prototype stores demo information in your browser's localStorage. It is not yet connected to a server or MySQL.</p>
-            <div class="privacy-row">
-              <i data-lucide="shield-check"></i>
-              <span><strong>Local demo storage</strong><small>Data remains in this browser on this device.</small></span>
-              <b class="status-pill status-demo">DEMO</b>
-            </div>
-            <button class="button button-danger-outline" id="resetDemoButton"><i data-lucide="rotate-ccw"></i> Reset all demo data</button>
-          </article>
+<article class="panel settings-card">
+  <div class="settings-icon teal-bg"><i data-lucide="hard-drive-download"></i></div>
+  <h2>Local Backup &amp; Restore</h2>
+  <p>Export all your budgets, reminders, debts, and transactions as a JSON file or restore from a saved backup.</p>
+  
+  <div style="display:flex; flex-direction:column; gap:12px; margin-top:14px;">
+    <button type="button" class="button button-primary" id="downloadBackupBtn">
+      <i data-lucide="download"></i> Download Local Backup (.json)
+    </button>
+
+    <label class="field-label" style="margin-top:4px;">
+      Restore from Backup File (.json)
+      <input type="file" id="restoreBackupInput" accept=".json">
+    </label>
+
+    <div style="display:flex; gap:10px;">
+      <button type="button" class="button button-soft" id="restoreBackupBtn">
+        <i data-lucide="upload"></i> Restore Backup
+      </button>
+      <button type="button" class="button button-danger-soft" id="resetDemoDataBtn">
+        <i data-lucide="rotate-ccw"></i> Reset Data
+      </button>
+    </div>
+  </div>
+</article>
+        
         </div>
 
-        <article class="panel stack-note">
-          <div class="settings-icon amber-bg"><i data-lucide="layers-3"></i></div>
-          <div>
-            <h2>Project architecture</h2>
-            <p>Frontend: HTML, CSS and JavaScript · Charts: Chart.js · Proposed backend: PHP or Flask · Database: MySQL 8.0+. Authentication, server-side validation, access control and persistent multi-user data must be implemented in the backend before production use.</p>
-          </div>
-        </article>
-      </section>
-
+        
     </div>
 
     <footer class="app-footer">
       <span>© 2026 Finora Student Finance OS</span>
       <span>Designed for smarter student money management <b>✦</b></span>
-      <span class="footer-status"><i></i> Frontend demo</span>
     </footer>
   </main>
 </div>
+
+<!-- Global Follow Us & Footer (হোম পেজ এবং ড্যাশবোর্ডের সব সেকশনে দেখাবে) -->
+<div class="global-footer-wrapper">
+  
+  <!-- Follow Us Section -->
+  <section class="landing-social-section">
+    <div class="landing-container">
+      <h2>Follow Us</h2>
+      <div class="social-circles">
+        <!-- Facebook -->
+        <a href="#" aria-label="Facebook" title="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+        </a>
+        <!-- Instagram -->
+        <a href="#" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        </a>
+        <!-- Skype -->
+        <a href="#" aria-label="Skype" title="Skype">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.6 13.1c.2-.7.3-1.4.3-2.1 0-4.4-3.6-8-8-8-.7 0-1.4.1-2.1.3C7.9 2.5 6.8 2 5.5 2 3 2 1 4 1 6.5c0 1.3.5 2.4 1.3 3.3-.2.7-.3 1.4-.3 2.1 0 4.4 3.6 8 8 8 .7 0 1.4-.1 2.1-.3.9.8 2 1.3 3.3 1.3 2.5 0 4.5-2 4.5-4.5 0-1.3-.5-2.4-1.3-3.3zM12 17.5c-2.8 0-4.5-1.3-4.5-2.9 0-.7.5-1.2 1.2-1.2.9 0 1.2.8 1.9 1.4.4.3.9.5 1.5.5 1.1 0 1.9-.6 1.9-1.4 0-.7-.5-1.1-1.7-1.4l-1.4-.3c-2-.4-3.2-1.4-3.2-3.1 0-1.9 1.7-3.2 4.2-3.2 2.4 0 4 1.1 4 2.6 0 .7-.5 1.1-1.2 1.1-.8 0-1.1-.6-1.7-1.1-.4-.3-.8-.4-1.3-.4-1 0-1.6.5-1.6 1.2 0 .6.5 1 1.5 1.2l1.3.3c2.2.5 3.5 1.4 3.5 3.2 0 2.1-1.8 3.5-4.4 3.5z"/></svg>
+        </a>
+        <!-- YouTube -->
+        <a href="#" aria-label="YouTube" title="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <!-- LinkedIn -->
+        <a href="#" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Multi-Column Help Center Footer -->
+  <footer class="pro-footer">
+    <div class="landing-container">
+      <div class="pro-footer-grid">
+        
+        <!-- Column 1: Brand & Mini Socials -->
+        <div class="footer-brand-col">
+          <div class="footer-logo">
+            <span class="brand-symbol"><i data-lucide="wallet"></i></span>
+            <span>finora<span class="brand-period">.</span></span>
+          </div>
+          <p class="footer-tagline">
+            Smart student personal finance tracker. Manage daily expenses, budgets, and savings goals in one clear workspace.
+          </p>
+          <div class="footer-mini-socials">
+            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+            <a href="#" aria-label="Skype"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.6 13.1c.2-.7.3-1.4.3-2.1 0-4.4-3.6-8-8-8-.7 0-1.4.1-2.1.3C7.9 2.5 6.8 2 5.5 2 3 2 1 4 1 6.5c0 1.3.5 2.4 1.3 3.3-.2.7-.3 1.4-.3 2.1 0 4.4 3.6 8 8 8 .7 0 1.4-.1 2.1-.3.9.8 2 1.3 3.3 1.3 2.5 0 4.5-2 4.5-4.5 0-1.3-.5-2.4-1.3-3.3zM12 17.5c-2.8 0-4.5-1.3-4.5-2.9 0-.7.5-1.2 1.2-1.2.9 0 1.2.8 1.9 1.4.4.3.9.5 1.5.5 1.1 0 1.9-.6 1.9-1.4 0-.7-.5-1.1-1.7-1.4l-1.4-.3c-2-.4-3.2-1.4-3.2-3.1 0-1.9 1.7-3.2 4.2-3.2 2.4 0 4 1.1 4 2.6 0 .7-.5 1.1-1.2 1.1-.8 0-1.1-.6-1.7-1.1-.4-.3-.8-.4-1.3-.4-1 0-1.6.5-1.6 1.2 0 .6.5 1 1.5 1.2l1.3.3c2.2.5 3.5 1.4 3.5 3.2 0 2.1-1.8 3.5-4.4 3.5z"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+            <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Modules -->
+        <div class="footer-col">
+          <h4>Modules</h4>
+          <ul>
+            <li><a href="#" onclick="navigate('transactions')">Transactions</a></li>
+            <li><a href="#" onclick="navigate('budgets')">Smart Budgets</a></li>
+            <li><a href="#" onclick="navigate('goals')">Savings Goals</a></li>
+            <li><a href="#" onclick="navigate('debts')">Loans &amp; Debts</a></li>
+            <li><a href="#" onclick="navigate('reports')">Reports &amp; Analytics</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Quick Links -->
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#" class="open-auth-btn" data-auth-mode="login">Student Login</a></li>
+            <li><a href="#" class="open-auth-btn" data-auth-mode="signup">Create Account</a></li>
+            <li><a href="#" onclick="navigate('settings')">Settings &amp; Backup</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Help Center -->
+        <div class="footer-col">
+          <h4>Help Center</h4>
+          <ul class="footer-contact-list">
+            <li>
+              <i data-lucide="mail"></i>
+              <span>support@finora-app.com</span>
+            </li>
+            <li>
+              <i data-lucide="phone"></i>
+              <span>+880 1700-000000</span>
+            </li>
+            <li>
+              <i data-lucide="clock"></i>
+              <span>Sat – Thu: 9:00 AM – 6:00 PM</span>
+            </li>
+            <li>
+              <i data-lucide="map-pin"></i>
+              <span>United City, Madani Ave, Dhaka 1212</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="pro-footer-bottom">
+        <p>United City, Madani Ave, Dhaka 1212 · © 2026 Finora Student Finance OS</p>
+        <div class="footer-legal-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Help &amp; FAQ</a>
+          <a href="#">Data Security</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
 
 <!-- TRANSACTION MODAL -->
 <div class="modal-backdrop" id="transactionModal">
@@ -984,5 +1249,106 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="script.js"></script>
+<!-- =========================================================
+     LOGIN & SIGN UP MODAL
+========================================================= -->
+<div class="modal-backdrop" id="authModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="authModalTitle">Welcome back</h2>
+      <button type="button" class="icon-button close-modal" id="closeAuthModal">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <div class="type-segment">
+      <button type="button" id="tabLogin" class="active">Log In</button>
+      <button type="button" id="tabSignup">Sign Up</button>
+    </div>
+
+    <form id="authForm">
+      <div id="signupOnlyFields" class="hidden">
+        <label class="field-label">
+          Full Name
+          <input type="text" id="authName" placeholder="e.g. Nusrat Jahan" />
+        </label>
+        <label class="field-label">
+          University / Role
+          <input type="text" id="authRole" placeholder="e.g. CSE Undergrad · UIU" />
+        </label>
+      </div>
+
+      <label class="field-label">
+        Email Address
+        <input type="email" id="authEmail" placeholder="student@university.edu" required />
+      </label>
+
+      <label class="field-label">
+        Password
+        <input type="password" id="authPassword" placeholder="••••••••" required />
+      </label>
+
+      <div class="modal-actions" style="justify-content: space-between; align-items: center;">
+        <button type="button" class="text-link" id="demoLoginBtn">
+          Quick Demo Login →
+        </button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="button button-soft" id="cancelAuthBtn">Cancel</button>
+          <button type="submit" class="button button-primary" id="authSubmitBtn">Log In</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- =========================================================
+     LOGOUT PRIVACY & SESSION MODAL
+========================================================= -->
+<div class="modal-backdrop" id="logoutModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Log Out & Privacy</h2>
+      <button type="button" class="icon-button close-modal" id="closeLogoutModal">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <p style="font-size: 13.5px; color: #52525b; line-height: 1.6; margin-bottom: 18px;">
+      Choose how you want to end your current session. Your financial records are stored locally in this browser.
+    </p>
+
+    <div style="display: grid; gap: 10px;">
+      <button type="button" id="confirmLockLogout" class="button button-primary" style="justify-content: flex-start; padding: 14px 16px; height: auto; text-align: left;">
+        <i data-lucide="lock" style="flex-shrink:0;"></i>
+        <div>
+          <div style="font-weight: 800; font-size: 13.5px;">Standard Log Out (Keep Data)</div>
+          <div style="font-weight: 500; font-size: 11.5px; opacity: 0.9;">Lock workspace now and access your saved data when you log back in.</div>
+        </div>
+      </button>
+
+      <button type="button" id="confirmWipeLogout" class="button button-danger-outline" style="margin-top: 0; justify-content: flex-start; padding: 14px 16px; height: auto; text-align: left;">
+        <i data-lucide="shield-alert" style="flex-shrink:0;"></i>
+        <div>
+          <div style="font-weight: 800; font-size: 13.5px;">Privacy Log Out (Erase All Local Data)</div>
+          <div style="font-weight: 500; font-size: 11.5px; color: #71717a;">Best for shared devices. Permanently removes your account & records from this browser.</div>
+        </div>
+      </button>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="button button-soft" id="cancelLogoutBtn">Stay Logged In</button>
+    </div>
+  </div>
+</div>
+<script>
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'en',
+      includedLanguages: 'en,bn,hi,ar,es,fr,de,ja,ko,ur',
+      autoDisplay: false
+    }, 'google_translate_element');
+  }
+</script>
+<script src="https://google.com"></script>
+
 </body>
 </html>

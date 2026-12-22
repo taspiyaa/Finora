@@ -3372,7 +3372,216 @@ function bindEvents() {
       document.body.classList.toggle('sidebar-collapsed');
     });
   }
+  
+    // =========================================================
+  // USER AUTHENTICATION (LOGIN, SIGN UP & LOG OUT)
+  // =========================================================
+  const AUTH_USER_KEY = 'finora_registered_user_v1';
+  const SESSION_KEY = 'finora_is_logged_in_v1';
 
+  const authModal = $('#authModal');
+  const authForm = $('#authForm');
+  const signupFields = $('#signupOnlyFields');
+  const tabLogin = $('#tabLogin');
+  const tabSignup = $('#tabSignup');
+  let authMode = 'login';
+
+  function setAuthMode(mode) {
+    if (authForm) authForm.reset();
+    authMode = mode;
+    authMode = mode;
+    const isSignup = mode === 'signup';
+    tabLogin.classList.toggle('active', !isSignup);
+    tabSignup.classList.toggle('active', isSignup);
+    signupFields.classList.toggle('hidden', !isSignup);
+    $('#authModalTitle').textContent = isSignup ? 'Create your student account' : 'Welcome back';
+    $('#authSubmitBtn').textContent = isSignup ? 'Create Account' : 'Log In';
+    $('#authName').required = isSignup;
+  }
+
+  function openAuthModal(mode = 'login') {
+    setAuthMode(mode);
+    authModal.classList.add('show');
+  }
+
+   function closeAuthModal() {
+    authModal.classList.remove('show');
+    if (authForm) authForm.reset();
+  }
+
+
+  function enterDashboard() {
+    localStorage.setItem(SESSION_KEY, 'true');
+    document.body.classList.remove('landing-active');
+    navigate('overview');
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+    const logoutModal = $('#logoutModal');
+
+  function openLogoutModal() {
+    if (logoutModal) {
+      logoutModal.classList.add('show');
+      if (typeof refreshIcons === 'function') refreshIcons();
+    }
+  }
+
+  function closeLogoutModal() {
+    if (logoutModal) logoutModal.classList.remove('show');
+  }
+
+  function logoutUser() {
+    openLogoutModal();
+  }
+
+  // ১. সাধারণ লগআউট (ডেটা নিরাপদ থাকবে, শুধু সেশন লক হবে)
+  if ($('#confirmLockLogout')) {
+    $('#confirmLockLogout').addEventListener('click', () => {
+      localStorage.removeItem(SESSION_KEY);
+      if (authForm) authForm.reset();
+      closeLogoutModal();
+      document.body.classList.add('landing-active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (typeof showToast === 'function') showToast('Workspace locked. Logged out safely.');
+    });
+  }
+
+  // ২. প্রাইভেসি লগআউট (পাবলিক পিসির জন্য: সব ডেটা ও অ্যাকাউন্ট মুছে ফেলবে)
+  if ($('#confirmWipeLogout')) {
+    $('#confirmWipeLogout').addEventListener('click', () => {
+      localStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem(AUTH_USER_KEY);
+      if (typeof STORAGE_KEY !== 'undefined') localStorage.removeItem(STORAGE_KEY);
+      if (authForm) authForm.reset();
+      closeLogoutModal();
+      document.body.classList.add('landing-active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (typeof showToast === 'function') showToast('All local data erased. Logged out securely.');
+    });
+  }
+
+  if ($('#closeLogoutModal')) $('#closeLogoutModal').addEventListener('click', closeLogoutModal);
+  if ($('#cancelLogoutBtn')) $('#cancelLogoutBtn').addEventListener('click', closeLogoutModal);
+
+
+  // পেজ লোড হলে চেক করবে ইউজার লগইন করা আছে কি না
+  if (localStorage.getItem(SESSION_KEY) === 'true') {
+    document.body.classList.remove('landing-active');
+  } else {
+    document.body.classList.add('landing-active');
+  }
+
+  // Home Page-এর Log In / Sign Up বাটনগুলো
+  document.querySelectorAll('.open-auth-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (localStorage.getItem(SESSION_KEY) === 'true') {
+        enterDashboard();
+      } else {
+        openAuthModal(btn.dataset.authMode || 'login');
+      }
+    });
+  });
+
+  if (tabLogin) tabLogin.addEventListener('click', () => setAuthMode('login'));
+  if (tabSignup) tabSignup.addEventListener('click', () => setAuthMode('signup'));
+  if ($('#closeAuthModal')) $('#closeAuthModal').addEventListener('click', closeAuthModal);
+  if ($('#cancelAuthBtn')) $('#cancelAuthBtn').addEventListener('click', closeAuthModal);
+
+  // ফর্ম সাবমিট (Sign Up বা Log In)
+    // ফর্ম সাবমিট (Sign Up বা Log In)
+  if (authForm) {
+    authForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const email = $('#authEmail').value.trim();
+      const password = $('#authPassword').value.trim();
+
+      if (authMode === 'signup') {
+        const name = $('#authName').value.trim() || 'Student User';
+        const role = $('#authRole').value.trim() || 'Student Workspace';
+
+        const userObj = { name, role, email, password };
+        localStorage.setItem(AUTH_USER_KEY, JSON.stringify(userObj));
+
+        // প্রোফাইল নাম আপডেট করা (নিরাপদভাবে)
+        if (typeof state !== 'undefined') {
+          if (!state.profile) state.profile = {};
+          state.profile.name = name;
+          state.profile.subtitle = role;
+          if (typeof saveState === 'function') saveState();
+        }
+
+        // সরাসরি স্ক্রিনের নামগুলোও আপডেট করে দেওয়া
+        const headingName = document.querySelector('.page-heading h1');
+        if (headingName) headingName.innerHTML = `Welcome back, ${name} <span class="wave">👋</span>`;
+        const profileName = document.querySelector('.profile-copy strong');
+        if (profileName) profileName.textContent = name;
+        const profileSub = document.querySelector('.profile-copy span');
+        if (profileSub) profileSub.textContent = role;
+
+        closeAuthModal();
+        enterDashboard();
+        if (typeof showToast === 'function') showToast(`Account created! Welcome, ${name}.`);
+      } else {
+        const saved = JSON.parse(localStorage.getItem(AUTH_USER_KEY) || 'null');
+        if (saved && saved.email === email && saved.password === password) {
+          if (typeof state !== 'undefined') {
+            if (!state.profile) state.profile = {};
+            state.profile.name = saved.name;
+            state.profile.subtitle = saved.role;
+            if (typeof saveState === 'function') saveState();
+          }
+          closeAuthModal();
+          enterDashboard();
+          if (typeof showToast === 'function') showToast(`Welcome back, ${saved.name}!`);
+        } else if (!saved) {
+          alert('No account found. Please Sign Up first or click Quick Demo Login.');
+        } else {
+          alert('Incorrect email or password.');
+        }
+      }
+    });
+  }
+
+
+  // স্যার বা যেকোনো ভিজিটরের জন্য ১-ক্লিক ডেমো লগইন
+  if ($('#demoLoginBtn')) {
+    $('#demoLoginBtn').addEventListener('click', () => {
+      closeAuthModal();
+      enterDashboard();
+      showToast('Logged in with Demo Account.');
+    });
+  }
+
+  // ড্যাশবোর্ডের সাইডবারে স্বয়ংক্রিয়ভাবে Log Out বাটন যোগ করা
+  const sidebarProfile = $('.sidebar-profile');
+  if (sidebarProfile && !$('#logoutBtn')) {
+    const logoutBtn = document.createElement('button');
+    logoutBtn.id = 'logoutBtn';
+    logoutBtn.className = 'icon-button';
+    logoutBtn.title = 'Log Out';
+    logoutBtn.style.cssText = 'margin-left:auto; color:#fca5a5;';
+    logoutBtn.innerHTML = '<i data-lucide="log-out"></i>';
+    logoutBtn.addEventListener('click', logoutUser);
+
+    const oldMoreBtn = sidebarProfile.querySelector('.profile-more');
+    if (oldMoreBtn) oldMoreBtn.remove();
+    sidebarProfile.appendChild(logoutBtn);
+  }
+
+  // ড্যাশবোর্ডের লোগোতে ক্লিক করলে সাইডবার খুলবে অথবা হোম পেজে যাবে
+  const mainBrand = $('.brand');
+  if (mainBrand) {
+    mainBrand.addEventListener('click', e => {
+      e.preventDefault();
+      if (document.body.classList.contains('sidebar-collapsed')) {
+        document.body.classList.remove('sidebar-collapsed');
+      } else {
+        document.body.classList.add('landing-active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  }
 
 
   // Transactions
@@ -3667,3 +3876,127 @@ function initialise() {
 }
 
 document.addEventListener('DOMContentLoaded', initialise);
+
+/* =========================================================
+   CUSTOM THEME COLOR & WALLPAPER
+========================================================= */
+const THEME_STORAGE_KEY = 'finora_custom_theme_v1';
+
+function applyCustomTheme(theme) {
+  if (!theme) return;
+  const root = document.documentElement;
+  if (theme.primary) {
+    root.style.setProperty('--violet', theme.primary);
+    root.style.setProperty('--violet-dark', theme.primary);
+  }
+  if (theme.dark) {
+    root.style.setProperty('--navy', theme.dark);
+  }
+  if (theme.bgImage) {
+    root.style.setProperty('--custom-bg-image', `url(${theme.bgImage})`);
+    document.body.classList.add('has-custom-bg');
+  } else {
+    root.style.removeProperty('--custom-bg-image');
+    document.body.classList.remove('has-custom-bg');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const savedTheme = JSON.parse(localStorage.getItem(THEME_STORAGE_KEY) || 'null');
+  if (savedTheme) {
+    applyCustomTheme(savedTheme);
+    if (document.getElementById('themePrimaryColor')) document.getElementById('themePrimaryColor').value = savedTheme.primary || '#f97316';
+    if (document.getElementById('themeDarkColor')) document.getElementById('themeDarkColor').value = savedTheme.dark || '#09090b';
+  }
+
+  const applyThemeBtn = document.getElementById('applyThemeBtn');
+  if (applyThemeBtn) {
+    applyThemeBtn.addEventListener('click', () => {
+      const primary = document.getElementById('themePrimaryColor').value;
+      const dark = document.getElementById('themeDarkColor').value;
+      const fileInput = document.getElementById('themeBgImageInput');
+      const currentTheme = JSON.parse(localStorage.getItem(THEME_STORAGE_KEY) || '{}');
+
+      if (fileInput && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const newTheme = { primary, dark, bgImage: e.target.result };
+          localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify(newTheme));
+          applyCustomTheme(newTheme);
+          if (typeof showToast === 'function') showToast('Custom theme & wallpaper applied!');
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        const newTheme = { primary, dark, bgImage: currentTheme.bgImage || null };
+        localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify(newTheme));
+        applyCustomTheme(newTheme);
+        if (typeof showToast === 'function') showToast('Theme colors updated!');
+      }
+    });
+  }
+
+  const resetThemeBtn = document.getElementById('resetThemeBtn');
+  if (resetThemeBtn) {
+    resetThemeBtn.addEventListener('click', () => {
+      localStorage.removeItem(THEME_STORAGE_KEY);
+      document.documentElement.style.removeProperty('--violet');
+      document.documentElement.style.removeProperty('--violet-dark');
+      document.documentElement.style.removeProperty('--navy');
+      document.documentElement.style.removeProperty('--custom-bg-image');
+      document.body.classList.remove('has-custom-bg');
+      if (document.getElementById('themePrimaryColor')) document.getElementById('themePrimaryColor').value = '#f97316';
+      if (document.getElementById('themeDarkColor')) document.getElementById('themeDarkColor').value = '#09090b';
+      if (document.getElementById('themeBgImageInput')) document.getElementById('themeBgImageInput').value = '';
+      if (typeof showToast === 'function') showToast('Default theme restored.');
+    });
+  }
+});
+
+/* =========================================================
+   LOCAL BACKUP & RESTORE FUNCTIONALITY
+========================================================= */
+document.addEventListener('DOMContentLoaded', () => {
+  const downloadBtn = document.getElementById('downloadBackupBtn');
+  const restoreBtn = document.getElementById('restoreBackupBtn');
+  const restoreInput = document.getElementById('restoreBackupInput');
+
+  // ১. ব্যাকআপ ফাইল ডাউনলোড (.json)
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', () => {
+      const dataStr = localStorage.getItem(STORAGE_KEY) || '{}';
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Finora_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      if (typeof showToast === 'function') showToast('Local backup downloaded!');
+    });
+  }
+
+  // ২. ব্যাকআপ ফাইল রিস্টোর
+  if (restoreBtn && restoreInput) {
+    restoreBtn.addEventListener('click', () => {
+      const file = restoreInput.files[0];
+      if (!file) {
+        if (typeof showToast === 'function') showToast('Please select a .json backup file first.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && typeof parsed === 'object') {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+            if (typeof showToast === 'function') showToast('Backup restored! Reloading...');
+            setTimeout(() => location.reload(), 900);
+          }
+        } catch (err) {
+          if (typeof showToast === 'function') showToast('Invalid JSON backup file!');
+        }
+      };
+      reader.readAsText(file);
+    });
+  }
+});
