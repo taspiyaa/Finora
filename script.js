@@ -3386,18 +3386,88 @@ function bindEvents() {
   const tabSignup = $('#tabSignup');
   let authMode = 'login';
 
+   
+  // Convert bytes into hexadecimal text
+  function bytesToHex(buffer) {
+    return Array.from(new Uint8Array(buffer))
+      .map(byte => byte.toString(16).padStart(2, '0'))
+      .join('');
+  }
+
+  // Create a salted password hash
+  async function makePasswordHash(password, existingSalt = null) {
+    const salt = existingSalt || crypto.getRandomValues(new Uint8Array(16));
+
+    const key = await crypto.subtle.importKey(
+      'raw',
+      new TextEncoder().encode(password),
+      'PBKDF2',
+      false,
+      ['deriveBits']
+    );
+
+    const result = await crypto.subtle.deriveBits(
+      {
+        name: 'PBKDF2',
+        salt: salt,
+        iterations: 100000,
+        hash: 'SHA-256'
+      },
+      key,
+      256
+    );
+
+    return {
+      passwordSalt: bytesToHex(salt),
+      passwordHash: bytesToHex(result)
+    };
+  }
+
+  // Verify entered password
+  async function verifyPassword(password, savedUser) {
+    if (!savedUser.passwordSalt || !savedUser.passwordHash) {
+      return false;
+    }
+
+    const salt = new Uint8Array(
+      savedUser.passwordSalt.match(/.{2}/g).map(byte => parseInt(byte, 16))
+    );
+
+    const result = await makePasswordHash(password, salt);
+
+    return result.passwordHash === savedUser.passwordHash;
+  }
+
+
+  
   function setAuthMode(mode) {
     if (authForm) authForm.reset();
-    authMode = mode;
-    authMode = mode;
-    const isSignup = mode === 'signup';
+
+    authMode = mode === 'signup' ? 'signup' : 'login';
+
+    const isSignup = authMode === 'signup';
+
     tabLogin.classList.toggle('active', !isSignup);
     tabSignup.classList.toggle('active', isSignup);
+
     signupFields.classList.toggle('hidden', !isSignup);
-    $('#authModalTitle').textContent = isSignup ? 'Create your student account' : 'Welcome back';
-    $('#authSubmitBtn').textContent = isSignup ? 'Create Account' : 'Log In';
+
+    $('#authModalTitle').textContent = isSignup
+      ? 'Create your student account'
+      : 'Welcome back';
+
+    $('#authSubmitBtn').textContent = isSignup
+      ? 'Create Account'
+      : 'Log In';
+
     $('#authName').required = isSignup;
+
+    $('#authPassword').minLength = isSignup ? 8 : 0;
+    $('#authPassword').autocomplete = isSignup
+      ? 'new-password'
+      : 'current-password';
   }
+
 
   function openAuthModal(mode = 'login') {
     setAuthMode(mode);
@@ -3489,59 +3559,159 @@ function bindEvents() {
   if ($('#cancelAuthBtn')) $('#cancelAuthBtn').addEventListener('click', closeAuthModal);
 
   // ফর্ম সাবমিট (Sign Up বা Log In)
-    // ফর্ম সাবমিট (Sign Up বা Log In)
+
+  // SIGN UP AND LOGIN FORM
   if (authForm) {
-    authForm.addEventListener('submit', e => {
+    authForm.addEventListener('submit', async e => {
       e.preventDefault();
-      const email = $('#authEmail').value.trim();
-      const password = $('#authPassword').value.trim();
 
-      if (authMode === 'signup') {
-        const name = $('#authName').value.trim() || 'Student User';
-        const role = $('#authRole').value.trim() || 'Student Workspace';
+      const email = $('#authEmail').value.trim().toLowerCase();
+      const password = $('#authPassword').value;
 
-        const userObj = { name, role, email, password };
-        localStorage.setItem(AUTH_USER_KEY, JSON.stringify(userObj));
+      try {
 
-        // প্রোফাইল নাম আপডেট করা (নিরাপদভাবে)
-        if (typeof state !== 'undefined') {
-          if (!state.profile) state.profile = {};
-          state.profile.name = name;
-          state.profile.subtitle = role;
-          if (typeof saveState === 'function') saveState();
-        }
+        // SIGN UP
+        if (authMode === 'signup') {
 
-        // সরাসরি স্ক্রিনের নামগুলোও আপডেট করে দেওয়া
-        const headingName = document.querySelector('.page-heading h1');
-        if (headingName) headingName.innerHTML = `Welcome back, ${name} <span class="wave">👋</span>`;
-        const profileName = document.querySelector('.profile-copy strong');
-        if (profileName) profileName.textContent = name;
-        const profileSub = document.querySelector('.profile-copy span');
-        if (profileSub) profileSub.textContent = role;
+          const name = $('#authName').value.trim();
+          const role = $('#authRole').value.trim() || 'Student Workspace';
 
-        closeAuthModal();
-        enterDashboard();
-        if (typeof showToast === 'function') showToast(`Account created! Welcome, ${name}.`);
-      } else {
-        const saved = JSON.parse(localStorage.getItem(AUTH_USER_KEY) || 'null');
-        if (saved && saved.email === email && saved.password === password) {
-          if (typeof state !== 'undefined') {
-            if (!state.profile) state.profile = {};
-            state.profile.name = saved.name;
-            state.profile.subtitle = saved.role;
-            if (typeof saveState === 'function') saveState();
+          if (password.length < 8) {
+            showToast('Password must contain at least 8 characters.');
+            return;
           }
+
+          if (!window.crypto || !window.crypto.subtle) {
+            showToast('Secure password hashing is unavailable. Run using localhost.');
+            return;
+          }
+
+          const saved = JSON.parse(
+            localStorage.getItem(AUTH_USER_KEY) || 'null'
+          );
+
+          if (saved) {
+            if (saved.email === email) {
+              showToast('Account already exists. Please Log In.');
+            } else {
+              showToast('An account already exists in this browser. Use Privacy Logout before registering another.');
+            }
+            return;
+          }
+
+          const passwordData = await makePasswordHash(password);
+
+          const userObj = {
+            name: name,
+            role: role,
+            email: email,
+            ...passwordData
+          };
+
+          localStorage.setItem(
+            AUTH_USER_KEY,
+            JSON.stringify(userObj)
+          );
+
+          if (state) {
+            if (!state.profile) state.profile = {};
+
+            state.profile.name = name;
+            state.profile.subtitle = role;
+
+            saveState();
+          }
+
+          const headingName = document.querySelector('.page-heading h1');
+
+          if (headingName) {
+            headingName.innerHTML =
+              `Welcome back, ${escapeHTML(name)} <span class="wave">👋</span>`;
+          }
+
+          const profileName = document.querySelector('.profile-copy strong');
+          const profileSub = document.querySelector('.profile-copy span');
+
+          if (profileName) profileName.textContent = name;
+          if (profileSub) profileSub.textContent = role;
+
           closeAuthModal();
           enterDashboard();
-          if (typeof showToast === 'function') showToast(`Welcome back, ${saved.name}!`);
-        } else if (!saved) {
-          alert('No account found. Please Sign Up first or click Quick Demo Login.');
-        } else {
-          alert('Incorrect email or password.');
+
+          showToast(`Account created! Welcome, ${name}.`);
+
         }
+
+        // LOGIN
+        else {
+
+          const saved = JSON.parse(
+            localStorage.getItem(AUTH_USER_KEY) || 'null'
+          );
+
+          if (!saved) {
+            showToast('No account found. Please Sign Up first.');
+            return;
+          }
+
+          if (saved.email !== email) {
+            showToast('No account found with this email.');
+            return;
+          }
+
+          let passwordMatches = false;
+
+          // Check new hashed password
+          if (saved.passwordHash && saved.passwordSalt) {
+            passwordMatches = await verifyPassword(password, saved);
+          }
+
+          // Support old accounts and migrate them to hashed passwords
+          else if (saved.password !== undefined) {
+            passwordMatches =
+              saved.password === password ||
+              saved.password === password.trim();
+
+            if (passwordMatches) {
+              const passwordData = await makePasswordHash(password);
+
+              delete saved.password;
+              Object.assign(saved, passwordData);
+
+              localStorage.setItem(
+                AUTH_USER_KEY,
+                JSON.stringify(saved)
+              );
+            }
+          }
+
+          if (!passwordMatches) {
+            showToast('Incorrect password.');
+            return;
+          }
+
+          if (state) {
+            if (!state.profile) state.profile = {};
+
+            state.profile.name = saved.name;
+            state.profile.subtitle = saved.role;
+
+            saveState();
+          }
+
+          closeAuthModal();
+          enterDashboard();
+
+          showToast(`Welcome back, ${saved.name}!`);
+        }
+
+      } catch (error) {
+        console.error('Authentication error:', error);
+        showToast('Something went wrong. Please try again.');
       }
     });
   }
+
 
 
   // স্যার বা যেকোনো ভিজিটরের জন্য ১-ক্লিক ডেমো লগইন
