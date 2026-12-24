@@ -698,31 +698,50 @@ function renderProfile() {
 
 /* ------------------------------ DASHBOARD RENDERERS ------------------------------ */
 
+
 function renderDashboardStats() {
   const stats = monthlyStats();
   const balance = totalBalance();
 
+  // Calculate actual savings amount
+  const savings = stats.income - stats.expense;
+
+  // Calculate savings percentage
+  const savingsRate = stats.income > 0
+    ? (savings / stats.income) * 100
+    : 0;
+
+  // Total balance across all accounts
   $('#totalBalance').textContent = money(balance);
+
+  // Current month's income and expenses
   $('#monthlyIncome').textContent = money(stats.income);
   $('#monthlyExpenses').textContent = money(stats.expense);
 
+  // Savings percentage and amount
   $('#savingsRate').textContent =
-    `${Math.max(-100, Math.min(100, stats.savingsRate)).toFixed(1)}%`;
+    `${savingsRate.toFixed(1)}%`;
 
+  $('#savingsAmount').textContent =
+    `Saved ${money(savings)}`;
+
+  // Monthly cash flow
   $('#netCashflow').textContent =
-    `Net ${stats.net < 0 ? '−' : '+'}${money(Math.abs(stats.net))}`;
+    `Net ${savings < 0 ? '−' : '+'}${money(Math.abs(savings))}`;
 
+  // Progress bars
   const scale = Math.max(stats.income, stats.expense, 1);
 
   $('#incomeProgress').style.width =
-    `${Math.max(4, stats.income / scale * 100)}%`;
+    `${stats.income / scale * 100}%`;
 
   $('#expenseProgress').style.width =
-    `${Math.max(4, stats.expense / scale * 100)}%`;
+    `${stats.expense / scale * 100}%`;
 
   $('#savingsProgress').style.width =
-    `${Math.max(0, Math.min(100, stats.savingsRate))}%`;
+    `${Math.max(0, Math.min(100, savingsRate))}%`;
 }
+
 
 function renderRecentTransactions() {
   const list = [...state.transactions]
