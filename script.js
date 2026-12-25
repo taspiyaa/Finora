@@ -1547,19 +1547,24 @@ function exportTransactions() {
 
 /* ------------------------------ ACCOUNTS ------------------------------ */
 
+
 function renderAccounts() {
-  $('#accountTotalBalance').textContent = money(totalBalance());
+  $('#accountTotalBalance').textContent =
+    money(totalBalance());
 
   $('#accountGrid').innerHTML = state.accounts.map(a => {
     const meta = accountMeta(a);
     const balance = accountBalance(a.id);
+    const opening = Number(a.openingBalance || 0);
 
     return `
       <article class="account-card"
         style="--account-color:${meta.color};--account-pale:${meta.pale}">
 
         <div class="account-card-top">
-          <div class="account-card-icon">${icon(meta.icon)}</div>
+          <div class="account-card-icon">
+            ${icon(meta.icon)}
+          </div>
 
           <div class="account-card-actions">
             <button class="table-action"
@@ -1570,39 +1575,85 @@ function renderAccounts() {
           </div>
         </div>
 
-        <div class="account-card-name">${escapeHTML(a.name)}</div>
-        <div class="account-card-balance">${money(balance)}</div>
+        <div class="account-card-name">
+          ${escapeHTML(a.name)}
+        </div>
+
+        <div class="account-card-balance">
+          ${money(balance)}
+        </div>
+
+        <div class="account-card-opening">
+          Opening balance: ${money(opening)}
+        </div>
 
         <div class="account-card-type">
-          ${meta.label}${a.note ? ` · ${escapeHTML(a.note)}` : ''}
+          ${meta.label}
+          ${a.note ? ` · ${escapeHTML(a.note)}` : ''}
         </div>
+
       </article>
     `;
-  }).join('') || '<div class="empty-state">No accounts found. Add an account to begin.</div>';
+  }).join('') ||
+  '<div class="empty-state">No accounts found. Add an account to begin.</div>';
 }
+
+
 
 function submitAccount(event) {
   event.preventDefault();
 
   const name = $('#accountName').value.trim();
   const type = $('#accountType').value;
-  const opening = Number($('#accountOpening').value);
+  const openingValue = $('#accountOpening').value;
+  const opening = Number(openingValue);
+  const note = $('#accountNote').value.trim();
 
-  if (!name || !Number.isFinite(opening) || opening < 0) {
-    return showToast('Enter a valid account name and opening balance.');
+  const validTypes = [
+    'cash',
+    'bank',
+    'mobile',
+    'savings'
+  ];
+
+  // Check account name
+  if (!name || name.length > 50) {
+    return showToast('Enter a valid account name.');
   }
 
-  if (state.accounts.some(a => a.name.toLowerCase() === name.toLowerCase())) {
+  // Check account type
+  if (!validTypes.includes(type)) {
+    return showToast('Choose a valid account type.');
+  }
+
+  // Check opening balance
+  if (
+    openingValue.trim() === '' ||
+    !Number.isFinite(opening) ||
+    opening < 0
+  ) {
+    return showToast('Enter a valid opening balance.');
+  }
+
+  // Prevent duplicate account names
+  const duplicate = state.accounts.some(
+    a => a.name.trim().toLowerCase() === name.toLowerCase()
+  );
+
+  if (duplicate) {
     return showToast('An account with this name already exists.');
   }
 
-  state.accounts.push({
+  // Create new account
+  const newAccount = {
     id: `acc-${makeId()}`,
     name,
     type,
     openingBalance: opening,
-    note: $('#accountNote').value.trim()
-  });
+    note
+  };
+
+  state.accounts.push(newAccount);
 
   closeModal('accountModal');
   event.target.reset();
@@ -1613,8 +1664,9 @@ function submitAccount(event) {
     'account'
   );
 
-  showToast('Account created.');
+  showToast('Account created successfully.');
 }
+
 
 function deleteAccount(id) {
   const account = state.accounts.find(a => a.id === id);
