@@ -1179,7 +1179,8 @@ function chartOptions(axisLabel = '') {
 
 /* ------------------------------ TRANSACTIONS ------------------------------ */
 
-function renderTransactionTable() {
+
+function getFilteredTransactions() {
   const search = ($('#transactionSearch')?.value || '').trim().toLowerCase();
   const type = $('#transactionTypeFilter')?.value || 'all';
   const category = $('#transactionCategoryFilter')?.value || 'all';
@@ -1187,7 +1188,7 @@ function renderTransactionTable() {
   const from = $('#transactionFromDate')?.value || '';
   const to = $('#transactionToDate')?.value || '';
 
-  let list = [...state.transactions].filter(t => {
+  return [...state.transactions].filter(t => {
     const haystack = [
       t.title,
       t.category,
@@ -1195,18 +1196,29 @@ function renderTransactionTable() {
       t.note,
       t.tags,
       t.type,
-      accountName(t.accountId)
+      accountName(t.accountId),
+      accountName(t.toAccountId)
     ].join(' ').toLowerCase();
 
     return (
       (!search || haystack.includes(search)) &&
       (type === 'all' || t.type === type) &&
       (category === 'all' || t.category === category) &&
-      (account === 'all' || t.accountId === account || t.toAccountId === account) &&
+      (
+        account === 'all' ||
+        t.accountId === account ||
+        t.toAccountId === account
+      ) &&
       (!from || t.date >= from) &&
       (!to || t.date <= to)
     );
-  }).sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+  }).sort((a, b) =>
+    b.date.localeCompare(a.date) || b.id - a.id
+  );
+}
+
+function renderTransactionTable() {
+  const list = getFilteredTransactions();
 
   $('#transactionCount').textContent =
     `${list.length} matching record${list.length === 1 ? '' : 's'} · ${state.transactions.length} total`;
@@ -1218,9 +1230,21 @@ function renderTransactionTable() {
   const transfers = list.filter(t => t.type === 'transfer').length;
 
   $('#transactionSummary').innerHTML =
-    stripCard('Income in result', money(income), `${list.filter(t => t.type === 'income').length} records`) +
-    stripCard('Expenses in result', money(expense), `${list.filter(t => t.type === 'expense').length} records`) +
-    stripCard('Transfers', String(transfers), 'Between your own accounts');
+    stripCard(
+      'Income in result',
+      money(income),
+      `${list.filter(t => t.type === 'income').length} records`
+    ) +
+    stripCard(
+      'Expenses in result',
+      money(expense),
+      `${list.filter(t => t.type === 'expense').length} records`
+    ) +
+    stripCard(
+      'Transfers',
+      String(transfers),
+      'Between your own accounts'
+    );
 
   if (!list.length) {
     $('#transactionTable').innerHTML = '';
@@ -1259,13 +1283,17 @@ function renderTransactionTable() {
           </small>
         </td>
 
-        <td>${escapeHTML(accountName(t.accountId))}${destination}</td>
+        <td>
+          ${escapeHTML(accountName(t.accountId))}${destination}
+        </td>
 
-        <td>${formatDate(t.date, {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric'
-        })}</td>
+        <td>
+          ${formatDate(t.date, {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+          })}
+        </td>
 
         <td>
           <span class="status-pill ${
@@ -1293,6 +1321,7 @@ function renderTransactionTable() {
   }).join('');
 }
 
+
 function stripCard(label, value, note) {
   return `
     <div class="strip-card">
@@ -1302,6 +1331,7 @@ function stripCard(label, value, note) {
     </div>
   `;
 }
+
 
 function submitTransaction(event) {
   event.preventDefault();
@@ -1313,18 +1343,35 @@ function submitTransaction(event) {
   const accountId = $('#transactionAccount').value;
   const toAccountId = $('#transferToAccount').value;
 
+  const sourceExists = state.accounts.some(
+    a => a.id === accountId
+  );
+
   if (
     !title ||
     !Number.isFinite(amount) ||
     amount <= 0 ||
     !date ||
-    !state.accounts.some(a => a.id === accountId)
+    !sourceExists
   ) {
-    return showToast('Enter a valid title, amount, date and account.');
+    return showToast(
+      'Enter a valid title, amount, date and account.'
+    );
   }
 
-  if (type === 'transfer' && (!toAccountId || toAccountId === accountId)) {
-    return showToast('Choose two different accounts for a transfer.');
+  if (type === 'transfer') {
+    const destinationExists = state.accounts.some(
+      a => a.id === toAccountId
+    );
+
+    if (
+      !destinationExists ||
+      toAccountId === accountId
+    ) {
+      return showToast(
+        'Choose two different valid accounts for a transfer.'
+      );
+    }
   }
 
   const category = type === 'transfer'
@@ -1360,6 +1407,7 @@ function submitTransaction(event) {
 
   showToast('Transaction saved successfully.');
 }
+
 
 function deleteTransaction(id) {
   const t = state.transactions.find(x => x.id === id);
@@ -1399,13 +1447,22 @@ function deleteAllTransactions() {
   showToast('All transactions deleted.');
 }
 
+
 function exportCSV(rows, filename, headers) {
   if (!rows.length) {
     return showToast('There are no records to export.');
   }
 
-  const quote = value =>
-    `"${String(value ?? '').replace(/"/g, '""')}"`;
+  const quote = value => {
+    let text = String(value ?? '');
+
+    // Protect spreadsheet cells from formula injection.
+    if (/^[=+\-@\t\r]/.test(text)) {
+      text = "'" + text;
+    }
+
+    return `"${text.replace(/"/g, '""')}"`;
+  };
 
   const csv = [headers, ...rows]
     .map(row => row.map(quote).join(','))
@@ -1425,37 +1482,67 @@ function exportCSV(rows, filename, headers) {
   link.click();
   link.remove();
 
-  URL.revokeObjectURL(url);
+  // Give the browser time to start downloading.
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+
+
 function exportTransactions() {
-  const rows = state.transactions.map(t => [
+  const transactions = getFilteredTransactions();
+
+  if (!transactions.length) {
+    return showToast('There are no matching transactions to export.');
+  }
+
+  const rows = transactions.map(t => [
     t.title,
     t.type,
     t.category,
     t.amount,
     t.date,
     accountName(t.accountId),
-    t.status,
-    t.merchant,
-    t.note
+    t.type === 'transfer'
+      ? accountName(t.toAccountId)
+      : '',
+    t.status || 'posted',
+    t.merchant || '',
+    t.tags || '',
+    t.note || ''
   ]);
 
   exportCSV(
     rows,
     'finora-transactions.csv',
-    ['Title', 'Type', 'Category', 'Amount BDT', 'Date', 'Account', 'Status', 'Merchant', 'Note']
+    [
+      'Title',
+      'Type',
+      'Category',
+      'Amount BDT',
+      'Date',
+      'From Account',
+      'To Account',
+      'Status',
+      'Merchant',
+      'Tags',
+      'Note'
+    ]
   );
 
   logActivity(
     'Transaction data exported',
-    `${rows.length} records exported as CSV.`,
+    `${rows.length} filtered records exported as CSV.`,
     'report'
   );
 
   saveState();
   renderActivity();
+
+  showToast(
+    `${rows.length} transactions exported successfully.`
+  );
 }
+
 
 
 /* ------------------------------ ACCOUNTS ------------------------------ */
