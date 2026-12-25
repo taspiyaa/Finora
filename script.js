@@ -963,6 +963,7 @@ function destroyChart(key) {
   }
 }
 
+
 function makeCashflowChart() {
   if (!window.Chart || !$('#cashflowChart')) return;
 
@@ -975,10 +976,13 @@ function makeCashflowChart() {
 
   for (let offset = months - 1; offset >= 0; offset--) {
     const d = new Date(now.getFullYear(), now.getMonth() - offset, 1);
-
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
 
-    labels.push(d.toLocaleDateString('en-US', { month: 'short' }));
+    labels.push(
+      months === 12
+        ? d.toLocaleDateString('en-US', { month: 'short', year: '2-digit' })
+        : d.toLocaleDateString('en-US', { month: 'short' })
+    );
 
     const items = state.transactions.filter(
       t => monthKey(t.date) === key && isPosted(t)
@@ -988,18 +992,31 @@ function makeCashflowChart() {
     expenses.push(totalType(items, 'expense'));
   }
 
+  // Calculate net cashflow for the selected range.
+  const rangeIncome = incomes.reduce((sum, amount) => sum + amount, 0);
+  const rangeExpenses = expenses.reduce((sum, amount) => sum + amount, 0);
+  const rangeNet = rangeIncome - rangeExpenses;
+
+  const netCashflow = $('#netCashflow');
+
+  if (netCashflow) {
+    netCashflow.textContent =
+      `Net ${rangeNet < 0 ? '−' : '+'}${money(Math.abs(rangeNet))}`;
+  }
+
   destroyChart('cashflow');
 
   const ctx = $('#cashflowChart').getContext('2d');
 
-    const violet = ctx.createLinearGradient(0, 0, 0, 230);
-  violet.addColorStop(0, 'rgba(249,115,22,.25)');
-  violet.addColorStop(1, 'rgba(249,115,22,0)');
+  // Income gradient
+  const incomeGradient = ctx.createLinearGradient(0, 0, 0, 230);
+  incomeGradient.addColorStop(0, 'rgba(249,115,22,.22)');
+  incomeGradient.addColorStop(1, 'rgba(249,115,22,0)');
 
-  const coral = ctx.createLinearGradient(0, 0, 0, 230);
-  coral.addColorStop(0, 'rgba(24,24,27,.15)');
-  coral.addColorStop(1, 'rgba(24,24,27,0)');
-
+  // Expense gradient
+  const expenseGradient = ctx.createLinearGradient(0, 0, 0, 230);
+  expenseGradient.addColorStop(0, 'rgba(24,24,27,.12)');
+  expenseGradient.addColorStop(1, 'rgba(24,24,27,0)');
 
   charts.cashflow = new Chart(ctx, {
     type: 'line',
@@ -1011,26 +1028,28 @@ function makeCashflowChart() {
         {
           label: 'Income',
           data: incomes,
-         borderColor: '#f97316',
-backgroundColor: violet,
-fill: true,
-tension: .38,
-borderWidth: 2.5,
-pointRadius: 3,
-pointHoverRadius: 5,
-pointBackgroundColor: '#f97316'
+          borderColor: '#f97316',
+          backgroundColor: incomeGradient,
+          pointBackgroundColor: '#f97316',
+          pointBorderColor: '#ffffff',
+          fill: true,
+          tension: .38,
+          borderWidth: 2.5,
+          pointRadius: 3,
+          pointHoverRadius: 5
         },
         {
           label: 'Expenses',
           data: expenses,
           borderColor: '#18181b',
-backgroundColor: coral,
-fill: true,
-tension: .38,
-borderWidth: 2.5,
-pointRadius: 3,
-pointHoverRadius: 5,
-pointBackgroundColor: '#18181b'
+          backgroundColor: expenseGradient,
+          pointBackgroundColor: '#18181b',
+          pointBorderColor: '#ffffff',
+          fill: true,
+          tension: .38,
+          borderWidth: 2.5,
+          pointRadius: 3,
+          pointHoverRadius: 5
         }
       ]
     },
@@ -1045,19 +1064,28 @@ function makeCategoryChart(entries) {
   destroyChart('category');
 
   const canvas = $('#categoryChart');
+  const hasExpenses = entries.length > 0;
 
   charts.category = new Chart(canvas, {
     type: 'doughnut',
 
     data: {
-      labels: entries.map(x => x[0]),
+      labels: hasExpenses
+        ? entries.map(x => x[0])
+        : ['No expenses yet'],
 
       datasets: [{
-        data: entries.map(x => x[1]),
-        backgroundColor: entries.map(x => categoryMeta(x[0]).color),
+        data: hasExpenses
+          ? entries.map(x => x[1])
+          : [1],
+
+        backgroundColor: hasExpenses
+          ? entries.map(x => categoryMeta(x[0]).color)
+          : ['#e5e7eb'],
+
         borderWidth: 3,
-        borderColor: '#fff',
-        hoverOffset: 5
+        borderColor: '#ffffff',
+        hoverOffset: hasExpenses ? 5 : 0
       }]
     },
 
@@ -1070,6 +1098,7 @@ function makeCategoryChart(entries) {
         legend: { display: false },
 
         tooltip: {
+          enabled: hasExpenses,
           backgroundColor: '#242747',
           padding: 10,
           titleFont: { family: 'DM Sans', size: 10 },
@@ -1083,6 +1112,7 @@ function makeCategoryChart(entries) {
     }
   });
 }
+
 
 function chartOptions(axisLabel = '') {
   return {
