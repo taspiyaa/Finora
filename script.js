@@ -1011,26 +1011,26 @@ function makeCashflowChart() {
         {
           label: 'Income',
           data: incomes,
-          borderColor: '#705cf3',
-          backgroundColor: violet,
-          fill: true,
-          tension: .38,
-          borderWidth: 2.5,
-          pointRadius: 3,
-          pointHoverRadius: 5,
-          pointBackgroundColor: '#705cf3'
+         borderColor: '#f97316',
+backgroundColor: violet,
+fill: true,
+tension: .38,
+borderWidth: 2.5,
+pointRadius: 3,
+pointHoverRadius: 5,
+pointBackgroundColor: '#f97316'
         },
         {
           label: 'Expenses',
           data: expenses,
-          borderColor: '#ff806f',
-          backgroundColor: coral,
-          fill: true,
-          tension: .38,
-          borderWidth: 2.5,
-          pointRadius: 3,
-          pointHoverRadius: 5,
-          pointBackgroundColor: '#ff806f'
+          borderColor: '#18181b',
+backgroundColor: coral,
+fill: true,
+tension: .38,
+borderWidth: 2.5,
+pointRadius: 3,
+pointHoverRadius: 5,
+pointBackgroundColor: '#18181b'
         }
       ]
     },
