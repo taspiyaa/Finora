@@ -1,0 +1,396 @@
+/* =========================================================
+ANALYTICS PAGE
+========================================================= */
+.analytics-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.analytics-kpi { padding: 16px; border-radius: 12px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.analytics-kpi span { display: block; color: #52525b; font-size: 12px; font-weight: 700; }
+.analytics-kpi strong { display: block; margin-top: 8px; color: #09090b; font: 800 22px Manrope, sans-serif; }
+.analytics-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.forecast-panel { margin-bottom: 14px; }
+.forecast-tabs { display: flex; padding: 3px; border-radius: 8px; background: #f4f4f5; }
+.forecast-tabs button { padding: 7px 11px; border: 0; border-radius: 6px; color: var(--muted); background: transparent; font-size: 11.5px; font-weight: 700; }
+.forecast-tabs button.active { color: #fff; background: var(--violet); box-shadow: 0 3px 9px rgba(249, 115, 22, 0.25); }
+.forecast-result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+.forecast-card { padding: 16px; border-radius: 11px; background: linear-gradient(140deg, #fff7ed, #fafafa); border: 1px solid #ffedd5; }
+.forecast-card span { display: block; color: #52525b; font-size: 12px; font-weight: 700; }
+.forecast-card strong { display: block; margin-top: 8px; color: #09090b; font: 800 22px Manrope, sans-serif; }
+.forecast-card small { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
+.disclaimer { display: flex; align-items: flex-start; gap: 7px; margin-top: 14px; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+.disclaimer svg { width: 15px; height: 15px; flex: 0 0 auto; color: var(--violet); }
+.analytics-bottom { grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr); }
+.health-score-layout { display: flex; align-items: center; gap: 24px; }
+.score-ring { width: 126px; height: 126px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(#f97316 0deg, #f97316 230deg, #f4f4f5 230deg 360deg); position: relative; }
+.score-ring:before { content: ''; position: absolute; inset: 10px; border-radius: 50%; background: #fff; }
+.score-ring div { position: relative; z-index: 1; text-align: center; }
+.score-ring strong { display: block; color: var(--ink); font: 800 29px Manrope, sans-serif; }
+.score-ring span { color: var(--muted); font-size: 11.5px; }
+.health-components { flex: 1; display: grid; gap: 11px; }
+.health-component { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; color: #52525b; font-size: 12px; font-weight: 600; }
+.health-component strong { color: #09090b; font-size: 12px; font-weight: 800; }
+.health-component .progress-track { grid-column: 1/-1; height: 6px; }
+.field-label { display: block; color: var(--ink); font-size: 12.5px; font-weight: 700; margin-bottom: 13px; }
+.field-label input, .field-label select, .field-label textarea { display: block; width: 100%; min-height: 40px; margin-top: 7px; padding: 8px 11px; border: 1px solid #d4d4d8; border-radius: 8px; outline: none; color: var(--ink); background: #fff; font-size: 13px; }
+.field-label textarea { resize: vertical; }
+.scenario-output { margin-top: 15px; padding: 15px; border-radius: 10px; background: linear-gradient(120deg, #fff7ed, #fafafa); border: 1px solid #ffedd5; }
+.scenario-output span { display: block; color: #52525b; font-size: 11.5px; font-weight: 700; }
+.scenario-output strong { display: block; margin-top: 6px; color: var(--violet-dark); font: 800 24px Manrope, sans-serif; }
+.scenario-output small { display: block; margin-top: 5px; color: var(--muted); font-size: 11.5px; }
+.unusual-panel { margin-top: 14px; }
+.unusual-row { display: flex; align-items: center; gap: 11px; padding: 11px 0; border-top: 1px solid var(--line); }
+.unusual-row:first-of-type { border-top: 0; }
+.unusual-row .unusual-mark { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; color: #d97706; background: #fffbeb; }
+.unusual-row strong { display: block; font-size: 13.5px; color: #09090b; font-weight: 800; }
+.unusual-row small { display: block; margin-top: 3px; color: #52525b; font-size: 11.5px; }
+.unusual-row b { margin-left: auto; color: #dc2626; font-size: 13.5px; }
+
+/* =========================================================
+BUDGET PAGE
+========================================================= */
+.budget-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.budget-card { padding: 21px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: var(--shadow); }
+.budget-card-top { display: flex; justify-content: space-between; align-items: center; }
+.budget-category-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; color: #fff; background: var(--budget-color, #f97316); font-size: 16px; }
+.budget-card-top button { border: 0; background: transparent; color: var(--muted-2); }
+.budget-card h3 { margin-top: 15px; color: #09090b; font: 800 21px Manrope, sans-serif; }
+.budget-card > p { margin-top: 5px; color: #52525b; font-size: 13px; font-weight: 600; }
+.budget-card .progress-track { height: 8px; margin-top: 16px; }
+.budget-card-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; color: #52525b; font-size: 12px; font-weight: 700; }
+.budget-alert { margin-top: 14px; padding: 10px 12px; border-radius: 8px; color: #b45309; background: #fffbeb; font-size: 12px; font-weight: 700; }
+.budget-alert.over { color: #dc2626; background: #fef2f2; }
+/* =========================================================
+SAVINGS GOALS
+========================================================= */
+.goal-hero { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 210px; padding: 28px 32px; margin-bottom: 25px; overflow: hidden; color: #fff; border-radius: 18px; background: linear-gradient(115deg, #09090b 0%, #27272a 50%, #ea580c 100%); box-shadow: 0 13px 28px rgba(24, 24, 27, 0.22); }
+.goal-hero .panel-kicker { color: #fed7aa; }
+.goal-hero h2 { max-width: 440px; font: 800 25px Manrope, sans-serif; letter-spacing: -0.6px; }
+.goal-hero h2 em { color: #fb923c; font-style: normal; }
+.goal-hero p { max-width: 440px; margin-top: 8px; color: rgba(255, 255, 255, 0.85); font-size: 12.5px; }
+.goal-hero-metrics { display: flex; gap: 30px; margin-top: 22px; }
+.goal-hero-metrics strong { display: block; font: 800 19px Manrope, sans-serif; }
+.goal-hero-metrics span { display: block; margin-top: 4px; color: rgba(255, 255, 255, 0.78); font-size: 11px; }
+.goal-hero-art { position: relative; width: 210px; height: 155px; margin-right: 30px; }
+.goal-orbit { position: absolute; width: 150px; height: 150px; top: 0; left: 26px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 50%; }
+.orbit-b { transform: scale(0.72) rotate(35deg); border-width: 9px; border-color: rgba(255, 255, 255, 0.1); }
+.goal-coin { position: absolute; top: 43px; left: 72px; width: 65px; height: 65px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: linear-gradient(145deg, #fb923c, #ea580c); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); font: 800 30px Manrope, sans-serif; }
+.goal-star { position: absolute; color: #fed7aa; font-size: 19px; }
+.star-one { top: 5px; right: 5px; }
+.star-two { bottom: 9px; left: 2px; }
+.goal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.goal-card { padding: 19px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: var(--shadow); }
+.goal-card-top { display: flex; align-items: center; justify-content: space-between; }
+.goal-emoji { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 11px; background: var(--violet-soft); font-size: 18px; }
+.goal-percent { color: var(--violet-dark); font-size: 13px; font-weight: 800; }
+.goal-card h3 { margin-top: 13px; color: #09090b; font: 800 16px Manrope, sans-serif; }
+.goal-card p { margin-top: 5px; color: #52525b; font-size: 12px; font-weight: 600; }
+.goal-card .progress-track { height: 7px; margin-top: 15px; }
+.goal-card-foot { display: flex; justify-content: space-between; margin-top: 8px; color: #52525b; font-size: 11.5px; font-weight: 600; }
+.goal-card-actions { display: flex; gap: 8px; margin-top: 15px; }
+.goal-card-actions .button { min-height: 36px; flex: 1; padding: 0 10px; font-size: 11.5px; }
+
+/* =========================================================
+RECURRING, SUBSCRIPTIONS & DEBTS
+========================================================= */
+.recurring-status { color: #52525b; font-size: 12px; font-weight: 600; }
+.subscription-grid, .debt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.subscription-card, .debt-card { padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: var(--shadow); }
+.subscription-card-top, .debt-card-top { display: flex; align-items: center; justify-content: space-between; }
+.service-mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; color: #fff; background: linear-gradient(140deg, #18181b, #ea580c); font: 800 16px Manrope, sans-serif; }
+.subscription-card h3, .debt-card h3 { margin-top: 13px; color: #09090b; font: 800 16px Manrope, sans-serif; }
+.subscription-card p, .debt-card p { margin-top: 5px; color: #52525b; font-size: 12px; font-weight: 600; }
+.subscription-card-amount { margin-top: 17px; color: #09090b; font: 800 22px Manrope, sans-serif; }
+.subscription-card-amount small { color: var(--muted); font: 600 12px 'DM Sans', sans-serif; }
+.subscription-meta { display: flex; justify-content: space-between; margin-top: 13px; padding-top: 11px; border-top: 1px solid #f4f4f5; color: #52525b; font-size: 11.5px; font-weight: 600; }
+.subscription-card-actions { display: flex; gap: 7px; margin-top: 14px; }
+.subscription-card-actions .button { min-height: 35px; font-size: 11.5px; }
+.debt-direction { display: inline-flex; padding: 5px 8px; border-radius: 6px; color: var(--violet-dark); background: var(--violet-soft); font-size: 10.5px; font-weight: 800; }
+.debt-direction.lent { color: #059669; background: #ecfdf5; }
+.debt-progress { margin-top: 14px; }
+.debt-progress small { display: flex; justify-content: space-between; margin-bottom: 6px; color: #52525b; font-size: 11.5px; font-weight: 600; }
+.debt-card-actions { display: flex; gap: 7px; margin-top: 15px; }
+.debt-card-actions .button { min-height: 35px; flex: 1; font-size: 11.5px; }
+
+/* =========================================================
+FINANCIAL CALENDAR
+========================================================= */
+.calendar-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.8fr); gap: 14px; }
+.calendar-month-panel { padding: 22px; }
+.calendar-month-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 19px; }
+.calendar-month-head h2 { color: var(--ink); font: 800 17px Manrope, sans-serif; }
+.calendar-weekdays, .calendar-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; }
+.calendar-weekdays span { padding: 8px 0; color: #52525b; font-size: 11.5px; font-weight: 700; }
+.calendar-day { position: relative; min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin: 2px; border-radius: 8px; border: 0; background: transparent; color: var(--ink); font-size: 13px; font-weight: 600; }
+.calendar-day.muted { color: #d4d4d8; }
+.calendar-day.today { color: #fff; background: var(--violet); font-weight: 800; box-shadow: 0 5px 12px rgba(249, 115, 22, 0.28); }
+.calendar-day.selected { outline: 2px solid var(--violet); }
+.calendar-markers { display: flex; gap: 3px; }
+.calendar-markers i { width: 5px; height: 5px; border-radius: 50%; background: var(--violet); }
+.calendar-markers i.subscription { background: #18181b; }
+.calendar-markers i.loan { background: #10b981; }
+.calendar-legend { display: flex; gap: 16px; margin-top: 15px; padding-top: 14px; border-top: 1px solid var(--line); color: #52525b; font-size: 11.5px; font-weight: 600; }
+.calendar-legend span { display: flex; align-items: center; gap: 6px; }
+.legend-dot { width: 7px; height: 7px; border-radius: 50%; }
+.dot-purple { background: var(--violet); }
+.dot-coral { background: #18181b; }
+.dot-teal { background: #10b981; }
+.calendar-agenda { max-height: 490px; overflow-y: auto; }
+.agenda-item { display: flex; align-items: center; gap: 11px; padding: 12px 0; border-bottom: 1px solid #f4f4f5; }
+.agenda-date { width: 44px; height: 47px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 9px; color: var(--violet-dark); background: var(--violet-soft); }
+.agenda-date strong { font: 800 15px Manrope, sans-serif; }
+.agenda-date span { font-size: 9.5px; font-weight: 700; text-transform: uppercase; }
+.agenda-copy { min-width: 0; }
+.agenda-copy strong { display: block; color: #09090b; font-size: 13.5px; font-weight: 800; }
+.agenda-copy small { display: block; margin-top: 3px; color: #52525b; font-size: 11.5px; }
+.agenda-amount { margin-left: auto; color: #09090b; font-size: 13px; font-weight: 800; white-space: nowrap; }
+
+/* =========================================================
+REPORTS, ACTIVITY LOG & SETTINGS
+========================================================= */
+.report-controls { display: flex; align-items: end; gap: 12px; margin-bottom: 14px; }
+.report-controls > div { flex: 1; }
+.report-controls .field-label { margin: 0; }
+.report-controls .field-label select { margin-bottom: 0; }
+.report-output { min-height: 150px; }
+.report-sheet { padding: 25px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: var(--shadow); }
+.report-sheet-head { display: flex; justify-content: space-between; align-items: start; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.report-sheet h2 { color: var(--ink); font: 800 20px Manrope, sans-serif; }
+.report-sheet p { margin-top: 5px; color: var(--muted); font-size: 12px; }
+.report-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin: 18px 0; }
+.report-metric { padding: 14px; border-radius: 9px; background: #fafafa; border: 1px solid var(--line); }
+.report-metric span { display: block; color: #52525b; font-size: 11.5px; font-weight: 700; }
+.report-metric strong { display: block; margin-top: 6px; color: #09090b; font: 800 19px Manrope, sans-serif; }
+.report-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.report-table th, .report-table td { padding: 11px 10px; border-bottom: 1px solid #f4f4f5; text-align: left; font-size: 12.5px; }
+.report-table th { color: #3f3f46; font-size: 11px; font-weight: 800; }
+.activity-panel { min-height: 250px; }
+.activity-count { color: #52525b; font-size: 13px; font-weight: 700; }
+.activity-item { display: flex; gap: 14px; padding: 15px 0; border-bottom: 1px solid #f4f4f5; }
+.activity-icon { width: 38px; height: 38px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 10px; color: var(--violet-dark); background: var(--violet-soft); }
+.activity-icon svg { width: 18px; height: 18px; }
+.activity-copy { flex: 1; }
+.activity-copy strong { display: block; color: #09090b; font-size: 14.5px; font-weight: 800; }
+.activity-copy p { margin-top: 4px; color: #3f3f46; font-size: 13px; font-weight: 600; }
+.activity-copy small { display: block; margin-top: 6px; color: #71717a; font-size: 11.5px; font-weight: 600; }
+.settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.settings-card { padding: 24px; }
+.settings-icon { width: 39px; height: 39px; display: grid; place-items: center; margin-bottom: 14px; border-radius: 11px; }
+.settings-icon svg { width: 19px; height: 19px; }
+.violet-bg { color: var(--violet-dark); background: var(--violet-soft); }
+.teal-bg { color: #059669; background: #ecfdf5; }
+.amber-bg { color: #d97706; background: #fffbeb; }
+.settings-card h2, .stack-note h2 { color: var(--ink); font: 800 17px Manrope, sans-serif; }
+.settings-card > p { margin: 6px 0 21px; color: #52525b; font-size: 12.5px; line-height: 1.6; }
+.privacy-row { display: flex; align-items: center; gap: 11px; padding: 13px; border-radius: 9px; background: #ecfdf5; }
+.privacy-row > svg { width: 19px; height: 19px; color: #059669; }
+.privacy-row span { flex: 1; }
+.privacy-row strong, .privacy-row small { display: block; }
+.privacy-row strong { color: var(--ink); font-size: 12.5px; }
+.privacy-row small { margin-top: 3px; color: #52525b; font-size: 11.5px; }
+.stack-note { display: flex; gap: 14px; align-items: flex-start; margin-top: 14px; }
+.stack-note .settings-icon { flex: 0 0 auto; margin: 0; }
+.stack-note p { max-width: 820px; margin-top: 7px; color: #52525b; font-size: 12.5px; line-height: 1.7; }
+
+/* =========================================================
+   DYNAMIC THEME VARIABLES (DEFAULT: BLACK & ORANGE)
+========================================================= */
+:root {
+  --navy: #09090b;
+  --violet: #f97316;
+  --violet-dark: #c2410c;
+}
+
+/* বাটন, লোগো, অ্যাক্টিভ ট্যাব ও ক্যালেন্ডার */
+.brand-symbol,
+.button-primary,
+.type-segment button.active,
+.forecast-tabs button.active,
+.calendar-day.today,
+.social-circles a,
+.footer-mini-socials a {
+  background: var(--violet) !important;
+}
+
+.button-primary:hover,
+.social-circles a:hover,
+.footer-mini-socials a:hover {
+  background: var(--violet-dark) !important;
+}
+
+/* সাইডবার ও ব্যালেন্স ব্যানার */
+.sidebar {
+  background: radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--violet) 28%, transparent) 0, transparent 42%), var(--navy) !important;
+}
+
+.balance-card,
+.account-total-banner,
+.goal-hero {
+  background: linear-gradient(125deg, var(--navy) 0%, color-mix(in srgb, var(--navy) 85%, #ffffff) 55%, var(--violet-dark) 100%) !important;
+}
+
+/* ফুটার ও আইকন কালার */
+.pro-footer {
+  background: var(--navy) !important;
+  border-top: 3px solid var(--violet) !important;
+}
+
+.footer-contact-list svg {
+  color: var(--violet) !important;
+}
+
+.footer-col ul a:hover,
+.footer-legal-links a:hover {
+  color: var(--violet) !important;
+}
+
+/* =========================================================
+   DYNAMIC THEME HOVER EFFECT FOR ALL SECTION CARDS
+========================================================= */
+.stat-card:not(.balance-card),
+.account-card,
+.account-mini,
+.budget-card,
+.goal-card,
+.subscription-card,
+.debt-card,
+.strip-card,
+.analytics-kpi,
+.forecast-card,
+.settings-card {
+  transition: background 0.28s ease, border-color 0.28s ease, transform 0.22s ease, box-shadow 0.28s ease;
+}
+
+.stat-card:not(.balance-card):hover,
+.account-card:hover,
+.account-mini:hover,
+.budget-card:hover,
+.goal-card:hover,
+.subscription-card:hover,
+.debt-card:hover,
+.strip-card:hover,
+.analytics-kpi:hover,
+.forecast-card:hover,
+.settings-card:hover {
+  background: linear-gradient(125deg, var(--navy) 0%, color-mix(in srgb, var(--navy) 85%, #ffffff) 55%, var(--violet-dark) 100%) !important;
+  border-color: var(--violet) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--navy) 35%, transparent) !important;
+}
+
+/* হোভার করলে ভেতরের প্রধান লেখা সাদা থাকবে */
+.stat-card:not(.balance-card):hover .stat-value,
+.account-card:hover .account-card-balance,
+.account-mini:hover strong,
+.budget-card:hover h3,
+.goal-card:hover h3,
+.subscription-card:hover h3,
+.subscription-card:hover .subscription-card-amount,
+.debt-card:hover h3,
+.debt-card:hover .subscription-card-amount,
+.strip-card:hover strong,
+.analytics-kpi:hover strong,
+.forecast-card:hover strong,
+.settings-card:hover h2,
+.settings-card:hover .field-label,
+.privacy-row strong {
+  color: #ffffff !important;
+}
+
+/* হোভার করলে সাব-টেক্সট ইউজারের সিলেক্ট করা থিম কালারের হালকা শেড হবে */
+.stat-card:not(.balance-card):hover .stat-label,
+.stat-card:not(.balance-card):hover .stat-note,
+.account-card:hover .account-card-name,
+.account-card:hover .account-card-type,
+.account-mini:hover span,
+.budget-card:hover p,
+.budget-card:hover .budget-card-foot,
+.goal-card:hover p,
+.goal-card:hover .goal-card-foot,
+.goal-card:hover .goal-percent,
+.subscription-card:hover p,
+.subscription-card:hover .subscription-meta,
+.subscription-card:hover small,
+.debt-card:hover p,
+.debt-card:hover .debt-progress small,
+.debt-card:hover small,
+.strip-card:hover span,
+.strip-card:hover .strip-note,
+.analytics-kpi:hover span,
+.forecast-card:hover span,
+.forecast-card:hover small,
+.settings-card:hover > p {
+  color: color-mix(in srgb, var(--violet) 35%, #ffffff) !important;
+}
+
+.goal-card:hover .button-soft,
+.subscription-card:hover .button-soft,
+.debt-card:hover .button-soft {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
+}
+
+/* কাস্টম ব্যাকগ্রাউন্ড ওয়ালপেপার স্টাইল */
+body.has-custom-bg .main-area {
+  background-image: var(--custom-bg-image);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+body.has-custom-bg .panel,
+body.has-custom-bg .stat-card:not(.balance-card),
+body.has-custom-bg .strip-card,
+body.has-custom-bg .budget-card,
+body.has-custom-bg .goal-card,
+body.has-custom-bg .account-card,
+body.has-custom-bg .debt-card,
+body.has-custom-bg .subscription-card,
+body.has-custom-bg .settings-card {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* Settings Card Hover Fix */
+.settings-card:hover .privacy-row {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.settings-card:hover .privacy-row strong {
+  color: #ffffff !important;
+}
+
+.settings-card:hover .privacy-row small {
+  color: #e4e4e7 !important;
+}
+
+.settings-card:hover input[type="text"],
+.settings-card:hover input[type="file"],
+.settings-card:hover select {
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: #18181b !important;
+  border-color: transparent !important;
+}
+
+/* =========================================================
+RESPONSIVE & PRINT
+========================================================= */
+@media (max-width: 1250px) {
+.sidebar { width: 235px; } .main-area { margin-left: 235px; } .page-wrap { padding-left: 25px; padding-right: 25px; } .topbar { padding: 0 25px; } .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dashboard-main-grid { grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr); } .account-grid, .budget-grid, .goal-grid, .subscription-grid, .debt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 950px) {
+.sidebar { transform: translateX(-102%); transition: transform 0.25s ease; box-shadow: var(--shadow-lg); } .sidebar.open { transform: translateX(0); } .main-area { margin-left: 0; } .mobile-menu { display: inline-grid; } .topbar-left { gap: 9px; } .dashboard-main-grid, .dashboard-lower-grid, .second-lower, .analytics-grid, .analytics-bottom, .calendar-layout { grid-template-columns: 1fr; } .dashboard-main-grid .spending-panel { max-width: none; } .donut-wrap { margin-left: auto; margin-right: auto; } .account-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+.topbar { height: 60px; padding: 0 14px; } .topbar-date { display: none; } .page-wrap { padding: 22px 13px 28px; } .page-heading { align-items: flex-start; flex-direction: column; } .page-heading h1 { font-size: 24px; } .heading-actions { width: 100%; } .heading-actions .button { flex: 1; } .stats-grid { gap: 8px; } .stat-card { min-height: 125px; padding: 13px 11px; } .stat-value { font-size: 18px; } .stat-note { display: none; } .panel { padding: 15px; border-radius: 13px; } .chart-tall { height: 190px; } .chart-medium { height: 200px; } .account-mini-grid { grid-template-columns: 1fr 1fr; } .account-grid, .budget-grid, .goal-grid, .subscription-grid, .debt-grid, .settings-grid { grid-template-columns: 1fr; } .account-total-banner { min-height: 135px; padding: 20px; } .account-banner-art { right: -85px; opacity: 0.7; } .goal-hero { padding: 21px; min-height: 190px; } .goal-hero h2 { font-size: 20px; } .goal-hero-art { position: absolute; right: -100px; opacity: 0.4; } .stats-strip, .analytics-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .filter-row { display: grid; grid-template-columns: 1fr 1fr; } .search-box { grid-column: 1/-1; } .filter-date, .filter-select { width: 100%; min-width: 0; } .forecast-result-grid { grid-template-columns: 1fr; } .health-score-layout { gap: 13px; } .score-ring { width: 100px; height: 100px; } .report-controls { align-items: stretch; flex-direction: column; } .report-controls > div { width: 100%; } .report-metrics { grid-template-columns: 1fr; } .calendar-day { min-height: 41px; } .calendar-legend { flex-wrap: wrap; gap: 9px; } .app-footer { flex-direction: column; align-items: flex-start; padding: 14px; } .breadcrumb span { display: none; } .breadcrumb { gap: 4px; } .form-grid { grid-template-columns: 1fr; } .span-2 { grid-column: auto; } .modal { padding: 18px; } .modal-actions { flex-wrap: wrap; } .modal-actions .button { flex: 1; }
+}
+@media print {
+  body { background: #fff; }
+  .landing-page, .sidebar, .topbar, .app-footer, .page-heading, .report-controls, .toast, .modal-backdrop { display: none !important; }
+  .app-shell { display: block !important; }
+  .main-area { margin: 0 !important; }
+  .page-wrap { max-width: none; padding: 0; }
+  .page-section { display: none !important; }
+  #page-reports { display: block !important; }
+  .report-sheet { border: 0; box-shadow: none; }
+  .report-sheet table { page-break-inside: auto; }
+  .report-sheet tr { page-break-inside: avoid; }
+}
